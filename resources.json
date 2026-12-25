@@ -1,0 +1,17 @@
+{
+  "resources": [
+    {
+      "slug": "diagram-design",
+      "name": "Diagram Design",
+      "category": "图表设计 Skill",
+      "summary": "提升 AI 图表设计能力的 Skill：内置 54 种图表类型（流程图、时间轴、组织架构图、产品对比图、知识关系图等），可输出 HTML + SVG 并继续编辑。",
+      "repo": "https://github.com/cathrynlavery/diagram-design",
+      "source": "小红书「我真的建议所有人把GitHub当小红书刷！合集」by 桃啃没了"
+    }
+  ],
+  "dedup_log": [
+    {"item": "VoltAgent/awesome-design-md", "action": "skipped", "reason": "已收录为 brand-design-systems（68 套 DESIGN.md）"},
+    {"item": "obra/superpowers", "action": "excluded", "reason": "AI 开发流程规范，非设计风格"},
+    {"item": "stablyai/orca", "action": "excluded", "reason": "多 AI 助手管理工具，非设计风格"}
+  ]
+}

@@ -4,233 +4,105 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>D-Design Studio 风格规范画廊</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Serif+SC:wght@500;600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0f1115;
-      --card: #181b22;
-      --text: #f3f4f6;
-      --muted: #9ca3af;
-      --accent: #3b82f6;
-      --border: #272b36;
-      --chip: #222631;
+      /* 2027 Luminous Blue · 钴蓝家族（与 ai-vertical-index 同源） */
+      --cobalt: #1525B8;
+      --cobalt-deep: #0E1A8A;
+      --cobalt-bright: #2438E0;
+      --cobalt-tint: #EEF1FD;
+      --cobalt-border: rgba(21, 37, 184, 0.24);
+      --aqua: #8FD3DC;            /* Aqua Splash 点缀 */
+      --aqua-ink: #0B5B66;
+      --bg: #F7F8FC;
+      --card: #FFFFFF;
+      --subtle: #EFF2F9;
+      --text: #0F142B;
+      --text-2: #434B69;
+      --muted: #5A6382;
+      --border: rgba(15, 20, 43, 0.10);
+      --border-strong: rgba(15, 20, 43, 0.20);
+      --sans: "Inter", "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+      --mono: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+      --serif: "Noto Serif SC", "Songti SC", Georgia, serif;
+      --t: 170ms ease-out;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      padding: 32px 24px 64px;
-    }
-    header {
-      max-width: 1280px;
-      margin: 0 auto 20px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-      justify-content: space-between;
-      align-items: center;
-    }
-    h1 { font-size: 24px; font-weight: 600; }
-    .sub { color: var(--muted); font-size: 14px; margin-top: 4px; }
-    .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-    #search {
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 10px 14px;
-      border-radius: 8px;
-      width: 280px;
-      font-size: 14px;
-      outline: none;
-    }
-    #search:focus { border-color: var(--accent); }
+    body { font-family: var(--sans); background: var(--bg); color: var(--text); padding: 40px 24px 72px; -webkit-font-smoothing: antialiased; }
+    header { max-width: 1280px; margin: 0 auto 24px; display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: flex-end; padding-bottom: 20px; border-bottom: 1px solid var(--border-strong); }
+    .eyebrow { font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--cobalt); margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+    .eyebrow::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--cobalt); }
+    h1 { font-family: var(--serif); font-size: 32px; font-weight: 600; letter-spacing: -.01em; line-height: 1.2; }
+    .sub { color: var(--muted); font-size: 14px; margin-top: 8px; max-width: 640px; line-height: 1.6; }
+    .controls { display: flex; gap: 10px; }
+    #search { background: var(--card); border: 1px solid var(--border-strong); color: var(--text); padding: 10px 14px; border-radius: 4px; width: 300px; font-family: var(--mono); font-size: 13px; outline: none; transition: border-color var(--t), box-shadow var(--t); }
+    #search::placeholder { color: var(--muted); }
+    #search:focus { border-color: var(--cobalt); box-shadow: 0 0 0 3px var(--cobalt-tint); }
 
-    .tabs {
-      max-width: 1280px;
-      margin: 0 auto 16px;
-      display: flex;
-      gap: 10px;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 12px;
-    }
-    .tab-btn {
-      background: transparent;
-      border: 1px solid var(--border);
-      color: var(--muted);
-      padding: 8px 16px;
-      border-radius: 8px;
-      font-size: 14px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all .15s;
-    }
-    .tab-btn:hover { color: var(--text); border-color: #3f4656; }
-    .tab-btn.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-    }
+    .tabs { max-width: 1280px; margin: 0 auto 18px; display: flex; gap: 4px; border-bottom: 1px solid var(--border); }
+    .tab-btn { background: transparent; border: none; border-bottom: 2px solid transparent; color: var(--muted); padding: 10px 16px; margin-bottom: -1px; font-family: var(--sans); font-size: 14px; font-weight: 500; cursor: pointer; transition: color var(--t), border-color var(--t); }
+    .tab-btn:hover { color: var(--text); }
+    .tab-btn.active { color: var(--cobalt); border-bottom-color: var(--cobalt); font-weight: 600; }
 
-    .filters {
-      max-width: 1280px;
-      margin: 0 auto 22px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
-    .filter-btn {
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 12px;
-      cursor: pointer;
-    }
-    .filter-btn.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-    }
-    .count { margin-left: auto; font-size: 12px; color: var(--muted); }
+    .filters { max-width: 1280px; margin: 0 auto 24px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .filter-btn { background: var(--card); border: 1px solid var(--border-strong); color: var(--text-2); padding: 5px 12px; border-radius: 999px; font-family: var(--mono); font-size: 11px; cursor: pointer; transition: all var(--t); }
+    .filter-btn:hover { border-color: var(--cobalt); color: var(--cobalt); }
+    .filter-btn.active { background: var(--cobalt); border-color: var(--cobalt); color: #fff; }
+    .count { margin-left: auto; font-family: var(--mono); font-size: 11px; color: var(--muted); }
 
-    .grid {
-      max-width: 1280px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 20px;
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      transition: transform .15s, border-color .15s;
-    }
-    .card:hover { transform: translateY(-3px); border-color: #3f4656; }
-    .thumb {
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      object-fit: cover;
-      background: #111;
-      cursor: pointer;
-      display: block;
-    }
+    .grid { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 20px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 6px; overflow: hidden; display: flex; flex-direction: column; transition: transform var(--t), border-color var(--t), box-shadow var(--t); }
+    .card:hover { transform: translateY(-2px); border-color: var(--cobalt-border); box-shadow: 0 8px 24px rgba(21, 37, 184, 0.08); }
+    .thumb { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; background: var(--subtle); cursor: pointer; display: block; border-bottom: 1px solid var(--border); }
 
-    /* Brand Palette Swatch Header */
-    .brand-preview {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      position: relative;
-      border-bottom: 1px solid var(--border);
-    }
-    .brand-preview-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-    }
-    .brand-monogram {
-      font-size: 20px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-    .mode-pill {
-      font-size: 11px;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-weight: 500;
-      backdrop-filter: blur(4px);
-    }
-    .swatches {
-      display: flex;
-      gap: 6px;
-      height: 28px;
-    }
-    .swatch {
-      flex: 1;
-      border-radius: 5px;
-      border: 1px solid rgba(128, 128, 128, 0.28);
-      position: relative;
-    }
+    .brand-preview { width: 100%; aspect-ratio: 16 / 9; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; border-bottom: 1px solid var(--border); }
+    .brand-preview-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .brand-monogram { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
+    .mode-pill { font-family: var(--mono); font-size: 10px; padding: 2px 8px; border-radius: 999px; }
+    .swatches { display: flex; gap: 6px; height: 28px; }
+    .swatch { flex: 1; border-radius: 3px; border: 1px solid rgba(128,128,128,.28); }
 
-    .info {
-      padding: 14px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      flex: 1;
-    }
+    .info { padding: 16px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
     .title-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-    .title { font-size: 16px; font-weight: 600; }
-    .font-tag { font-size: 11px; color: var(--muted); white-space: nowrap; }
+    .title { font-family: var(--serif); font-size: 17px; font-weight: 600; }
+    .font-tag { font-family: var(--mono); font-size: 10px; color: var(--muted); white-space: nowrap; }
     .badges { display: flex; flex-wrap: wrap; gap: 6px; }
-    .badge {
-      font-size: 11px;
-      padding: 2px 8px;
-      border-radius: 4px;
-      background: var(--chip);
-      color: #cbd5e1;
-      border: 1px solid var(--border);
-    }
-    .desc { font-size: 12px; color: var(--muted); line-height: 1.5; flex: 1; }
+    .badge { font-family: var(--mono); font-size: 10px; padding: 2px 8px; border-radius: 3px; background: var(--cobalt-tint); color: var(--cobalt); border: 1px solid var(--cobalt-border); }
+    .badge:nth-child(n+2) { background: var(--subtle); color: var(--text-2); border-color: var(--border); }
+    .desc { font-size: 13px; color: var(--text-2); line-height: 1.6; flex: 1; }
     .actions { display: flex; gap: 8px; margin-top: 4px; }
-    button.act, a.btn {
-      flex: 1;
-      text-align: center;
-      text-decoration: none;
-      font-size: 12px;
-      padding: 8px 10px;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      background: var(--chip);
-      color: var(--text);
-      cursor: pointer;
-    }
-    button.act.primary { background: var(--accent); border-color: var(--accent); font-weight: 500; }
-    button.act:hover, a.btn:hover { opacity: 0.9; }
-    #toast {
-      position: fixed;
-      bottom: 24px;
-      right: 24px;
-      background: #10b981;
-      color: #fff;
-      padding: 10px 18px;
-      border-radius: 8px;
-      font-size: 14px;
-      opacity: 0;
-      transition: opacity .2s;
-      pointer-events: none;
-      z-index: 99;
-    }
+    button.act, a.btn { flex: 1; text-align: center; text-decoration: none; font-family: var(--sans); font-size: 12px; font-weight: 500; padding: 8px 10px; border-radius: 4px; border: 1px solid var(--border-strong); background: var(--card); color: var(--text); cursor: pointer; transition: all var(--t); }
+    a.btn:hover { border-color: var(--cobalt); color: var(--cobalt); }
+    button.act.primary { background: var(--cobalt); border-color: var(--cobalt); color: #fff; }
+    button.act.primary:hover { background: var(--cobalt-bright); border-color: var(--cobalt-bright); }
+    #toast { position: fixed; bottom: 24px; right: 24px; background: var(--cobalt); color: #fff; font-family: var(--mono); padding: 10px 16px; border-radius: 4px; font-size: 12px; opacity: 0; transition: opacity .2s; pointer-events: none; z-index: 99; }
+    footer { max-width: 1280px; margin: 48px auto 0; padding-top: 16px; border-top: 1px solid var(--border); font-family: var(--mono); font-size: 11px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    footer .aqua { background: var(--aqua); color: var(--aqua-ink); padding: 1px 8px; border-radius: 999px; }
   </style>
 </head>
 <body>
   <header>
     <div>
-      <h1>D-Design Studio 风格规范画廊</h1>
+      <div class="eyebrow">D-DESIGN STUDIO // 2027 LUMINOUS BLUE</div>
+      <h1>风格规范画廊</h1>
       <div class="sub">可视化预览整体风格 · 收录 Hallmark 视觉主题 + 政务单窗风 + 68 套大厂 DESIGN.md</div>
     </div>
     <div class="controls">
-      <input id="search" type="text" placeholder="搜索风格名、品牌（如 ibm / 单一窗口）..." />
+      <input id="search" type="text" placeholder="search: ibm / 单一窗口 / cobalt" />
     </div>
   </header>
 
   <nav class="tabs">
     <button class="tab-btn active" data-tab="themes" id="tab-themes">视觉主题画廊</button>
     <button class="tab-btn" data-tab="brands" id="tab-brands">大厂品牌规范 (DESIGN.md)</button>
+    <button class="tab-btn" data-tab="resources" id="tab-resources">外部设计资源</button>
   </nav>
 
   <div class="filters" id="filters"></div>
   <main id="grid" class="grid"></main>
+  <footer><span>© D-Design Studio · 钴蓝 #1525B8 · Luminous Blue</span><span class="aqua">Aqua Splash 点缀</span></footer>
   <div id="toast">已复制 AI 调用指令</div>
 
   <script>
@@ -249,6 +121,7 @@
     let activeTab = 'themes';
     let allThemes = [];
     let allBrands = [];
+    let allResources = [];
     let currentFilter = 'all';
 
     function showToast(msg) {
@@ -278,6 +151,10 @@
 
     function renderFilters() {
       const container = document.getElementById('filters');
+      if (activeTab === 'resources') {
+        container.innerHTML = `<span class="count" id="count"></span>`;
+        return;
+      }
       if (activeTab === 'themes') {
         const genres = ['all', ...Array.from(new Set(allThemes.map(t => t.genre).filter(Boolean)))];
         container.innerHTML = genres.map(g => `
@@ -373,8 +250,25 @@
       }).join('');
     }
 
+    function renderResources(list) {
+      const grid = document.getElementById('grid');
+      const count = document.getElementById('count');
+      if (count) count.textContent = `共 ${list.length} 项外部资源（外链，未复制源码）`;
+      grid.innerHTML = list.map(r => `
+        <div class="card"><div class="info">
+          <div class="title-row"><div class="title">${escapeHtml(r.name)}</div></div>
+          <div class="badges"><span class="badge">${escapeHtml(r.category)}</span></div>
+          <div class="desc">${escapeHtml(r.summary)}<br><br>来源：${escapeHtml(r.source)}</div>
+          <div class="actions"><a class="btn" href="${r.repo}" target="_blank" rel="noopener">打开 GitHub 仓库</a></div>
+        </div></div>`).join('');
+    }
+
     function applyFilter() {
       const q = document.getElementById('search').value.trim().toLowerCase();
+      if (activeTab === 'resources') {
+        renderResources(allResources.filter(r => !q || r.searchBlob.includes(q)));
+        return;
+      }
       if (activeTab === 'themes') {
         const filtered = allThemes.filter(t => {
           const matchCat = currentFilter === 'all' || t.genre === currentFilter;
@@ -406,8 +300,10 @@
 
     Promise.all([
       fetch(`${THEMES_BASE}/index.json`).then(r => r.json()),
-      fetch(`${BRANDS_BASE}/index.json`).then(r => r.json())
-    ]).then(([themesData, brandsData]) => {
+      fetch(`${BRANDS_BASE}/index.json`).then(r => r.json()),
+      fetch('./resources.json').then(r => r.json())
+    ]).then(([themesData, brandsData, resData]) => {
+      allResources = (resData.resources || []).map(r => ({...r, searchBlob: [r.slug, r.name, r.category, r.summary].join(' ').toLowerCase()}));
       const rawThemes = Array.isArray(themesData) ? themesData : (themesData.themes || []);
       allThemes = rawThemes.map(t => {
         const slug = t.slug || t.id || t.name;

@@ -2,78 +2,74 @@
 name: Civic Portal
 slug: civic-portal
 genre: modern-minimal
-paper: light 96.5 245
-display: grotesk-sans PingFang SC / Noto Sans SC / Inter
-accent: cool 248
+paper: light 100 0
+display: grotesk-sans Microsoft YaHei / PingFang SC / Noto Sans SC
+accent: cool 245
 posture: restrained
-keywords: single window, civic portal, government, trade, customs, declaration, enterprise workbench, form, high-density table, compliance, workflow, 政务, 单一窗口, 国际贸易, 海关, 报关, 申报, 企业后台, 公共服务
-material: institutional deep navy top bar, crisp white work surfaces on cool light-grey canvas, 1px hairline borders, tabular numerals for declaration IDs and HS codes, semantic status badges without gradients
-photo: none (pure structured UI & data workbench)
-pictured: Single-Window Trade & Civic Workbench
+keywords: single window, civic portal, government, trade, customs, declaration, enterprise workbench, side navigation, tabs, form, list, compliance, 政务, 单一窗口, 国际贸易, 海关, 报关, 申报, 企业后台, 公共服务, 办事大厅
+material: solid government-blue top bar, slate blue-grey dark sidebar with chevron menu groups, light tab strip with dark active tab, white content canvas, thin blue title rule, flat light-grey list rows, no gradients, no shadows
+photo: none (pure structured UI)
+pictured: Single-Window Operation Guide Workbench
 ---
 
 # Civic Portal（政务与公共服务单窗风）
 
-面向国际贸易单一窗口、政务办事大厅、企业合规申报与高密度业务工作台的标准化视觉规范。以**深海政务蓝顶栏 + 极浅冷灰底 + 纯白表单/表格卡片 + 1px 秩序分割线**为核心语言，零消费级装饰，强调首屏信息密度、字段扫描效率、单据状态一眼可辨与长期办公护眼体验。
+面向国际贸易单一窗口、政务办事大厅、企业合规申报等「左侧功能树 + 多标签页工作台」类系统的视觉规范。风格来源是对真实单窗类界面的结构观察：**实心政务蓝顶栏、灰蓝深色侧栏、浅灰标签页条、白色内容区、蓝色竖条小标题、扁平灰底列表行**。全程无渐变、无阴影、无大圆角，信息密度高、层级靠色块而不是装饰。
+
+> 本规范只提取版式与配色结构，不包含任何政府机构标识、徽章或具体平台名称，使用时请换成你自己的产品名与图标。
 
 ## Tokens
 
 ```css
 :root {
-  /* 画布与表面 */
-  --color-paper: #f3f5f9;
-  --color-surface: #ffffff;
-  --color-surface-subtle: #f8fafc;
-  --color-surface-hover: #eef4ff;
+  /* 骨架色（取自真实界面采样） */
+  --color-topbar: #00599c;          /* 顶栏：实心政务蓝 */
+  --color-sidebar: #4e5467;         /* 侧栏：灰蓝深色 */
+  --color-sidebar-hover: #3a414e;   /* 侧栏悬停 / 激活标签深色 */
+  --color-sidebar-ink: #ffffff;
+  --color-sidebar-muted: #c9cedb;
 
-  /* 政务主色与交互蓝 */
-  --color-nav-bg: #0b4f9c;
-  --color-nav-deep: #083b75;
-  --color-accent: #165dff;
-  --color-accent-hover: #0e42d2;
-  --color-accent-wash: #e8f1ff;
+  /* 内容区 */
+  --color-canvas: #ffffff;
+  --color-tabstrip: #f0f3f3;        /* 标签页条背景 */
+  --color-row: #f9f9f9;             /* 列表行底色 */
+  --color-row-hover: #eef5fa;       /* 列表行悬停 / 选中 */
+  --color-title-rule: #3498db;      /* 页面标题下划线 */
+  --color-section-bar: #00599c;     /* 小标题左侧竖条 */
 
-  /* 文字与边框 */
-  --color-ink: #1d2129;
+  /* 文字与交互 */
+  --color-ink: #1f2329;
   --color-ink-2: #4e5969;
   --color-muted: #86909c;
-  --color-rule: #d8e0eb;
-  --color-rule-subtle: #e5eaf2;
+  --color-link: #00599c;
+  --color-chip: #337ab0;            /* 顶栏用户标签 */
 
-  /* 业务语义状态色（严禁混用） */
-  --color-status-pass: #16a34a;      /* 放行 / 已审结 */
-  --color-status-pass-bg: #ecfdf3;
-  --color-status-review: #165dff;    /* 申报中 / 待审 */
-  --color-status-review-bg: #e8f1ff;
-  --color-status-warn: #d97706;      /* 查验 / 补正 */
-  --color-status-warn-bg: #fff7e6;
-  --color-status-error: #dc2626;     /* 退单 / 布控异常 */
-  --color-status-error-bg: #fef2f2;
+  /* 业务状态色（表格/徽章用，严禁混用） */
+  --color-status-pass: #16a34a;
+  --color-status-review: #00599c;
+  --color-status-warn: #d97706;
+  --color-status-error: #dc2626;
 
-  /* 字体与圆角 */
-  --font-display: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", "Inter", system-ui, sans-serif;
-  --font-body: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", "Inter", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", "SF Mono", Consolas, monospace;
-  --radius-card: 4px;
-  --radius-input: 3px;
-  --radius-badge: 2px;
-  --shadow-card: 0 1px 2px rgba(11, 79, 156, 0.05);
+  --font-body: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", Consolas, monospace;
+  --radius: 2px;                    /* 全局仅 0–4px */
+  --topbar-h: 70px; --sidebar-w: 252px; --tabstrip-h: 46px; --row-h: 50px;
 }
 ```
 
-## Layout & Density
+## Layout
 
-1. **经典单窗骨架**：
-   - 顶部通栏（52–56px）：深政务蓝 `#0b4f9c`，左侧为系统标识与主导航入口，右侧为企业/操作员身份与消息通知。
-   - 左侧功能树（200–220px，白底 + 右侧 1px 灰线）：支持折叠，选中态使用 `#e8f1ff` 浅蓝底 + 左侧 3px `#165dff` 指示条。
-   - 主工作区（`#f3f5f9` 画布，内边距 16px）：依次为「面包屑/操作栏 → 关键指标概览（3–4 卡片）→ 紧凑查询表单 → 高密度业务数据表」。
-2. **高密度表格与表单规范**：
-   - 表头高度 38px，浅蓝灰底 `#f4f7fb`，加粗 13px；数据行高 36–40px，支持斑马纹或 1px 细底线。
-   - 单号、报关单号、HS 编码、金额、日期一律强制启用 `font-variant-numeric: tabular-nums`（等宽数字对齐），金额右对齐，状态徽章居中。
-   - 表单采用 3–4 列网格紧凑排布，输入框高度 32px，圆角 3px，边框 `#d8e0eb`，聚焦态 `#165dff`。
+1. **顶栏（约 70px，实心 `#00599c`）**：左为「应用」菜单按钮 + 系统标识 + 竖线分隔 + 当前模块名（白色大字）；右为客服/消息图标、操作员身份、企业名称与有效期、退出图标。
+2. **侧栏（约 252px，`#4e5467`）**：白字菜单，每项右侧 `‹` 折叠箭头；分组标题在顶部带 `⌄`；无分割线，项间距靠 ~39px 行高；悬停加深为 `#3a414e`。
+3. **标签页条（约 46px，`#f0f3f3`）**：左侧折叠按钮与翻页箭头，「工作台」为固定标签，激活标签使用深色底 `#3a414e` 白字，其余标签白底灰字并带关闭图标；右侧「关闭操作」。
+4. **内容区（白底，内边距约 36px）**：
+   - 页面标题（加粗 22px）下带 2px `#3498db` 横线。
+   - 小标题：左侧 4px `#00599c` 竖条 + 加粗蓝字 16px。
+   - 列表行：`#f9f9f9` 底、高 50px、行间 14px 间隙、无边框；悬停/选中 `#eef5fa`。
+5. **数据表格**：沿用同一配色，表头 `#f0f3f3`，行 1px `#e5eaf2` 底线，单号/金额/HS 编码启用 `font-variant-numeric: tabular-nums`，金额右对齐。
 
-## Anti-Patterns（禁用清单）
+## Anti-Patterns
 
-- 禁止使用大面积渐变背景、紫粉 AI 霓虹色、毛玻璃（backdrop-blur）或大圆角（> 8px）。
-- 禁止在数据表格中使用重阴影浮层卡片替代清晰 1px 表格线。
-- 禁止用低对比度浅灰文字呈现关键单号、税额与审核状态。
+- 禁止渐变、毛玻璃、投影卡片、大圆角（>4px）和霓虹色。
+- 侧栏不得改成白底；顶栏不得做成半透明或渐变。
+- 禁止使用任何政府/机构徽标与平台注册名称。
