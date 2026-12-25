@@ -16,7 +16,7 @@
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", sans-serif;
       background: var(--bg);
       color: var(--text);
       padding: 32px 24px 64px;
@@ -39,11 +39,38 @@
       color: var(--text);
       padding: 10px 14px;
       border-radius: 8px;
-      width: 260px;
+      width: 280px;
       font-size: 14px;
       outline: none;
     }
     #search:focus { border-color: var(--accent); }
+
+    .tabs {
+      max-width: 1280px;
+      margin: 0 auto 16px;
+      display: flex;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+    .tab-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .tab-btn:hover { color: var(--text); border-color: #3f4656; }
+    .tab-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
     .filters {
       max-width: 1280px;
       margin: 0 auto 22px;
@@ -67,6 +94,7 @@
       color: #fff;
     }
     .count { margin-left: auto; font-size: 12px; color: var(--muted); }
+
     .grid {
       max-width: 1280px;
       margin: 0 auto;
@@ -92,6 +120,48 @@
       cursor: pointer;
       display: block;
     }
+
+    /* Brand Palette Swatch Header */
+    .brand-preview {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand-preview-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .brand-monogram {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .mode-pill {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 500;
+      backdrop-filter: blur(4px);
+    }
+    .swatches {
+      display: flex;
+      gap: 6px;
+      height: 28px;
+    }
+    .swatch {
+      flex: 1;
+      border-radius: 5px;
+      border: 1px solid rgba(128, 128, 128, 0.28);
+      position: relative;
+    }
+
     .info {
       padding: 14px 16px;
       display: flex;
@@ -100,7 +170,7 @@
       flex: 1;
     }
     .title-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-    .title { font-size: 16px; font-weight: 600; text-transform: capitalize; }
+    .title { font-size: 16px; font-weight: 600; }
     .font-tag { font-size: 11px; color: var(--muted); white-space: nowrap; }
     .badges { display: flex; flex-wrap: wrap; gap: 6px; }
     .badge {
@@ -139,6 +209,7 @@
       opacity: 0;
       transition: opacity .2s;
       pointer-events: none;
+      z-index: 99;
     }
   </style>
 </head>
@@ -146,21 +217,39 @@
   <header>
     <div>
       <h1>D-Design Studio 风格规范画廊</h1>
-      <div class="sub">可视化预览整体风格 · 一键复制 Prompt / 规范路径给任意 Agent</div>
+      <div class="sub">可视化预览整体风格 · 收录 Hallmark 视觉主题 + 政务单窗风 + 68 套大厂 DESIGN.md</div>
     </div>
     <div class="controls">
-      <input id="search" type="text" placeholder="搜索风格名、分类或关键词..." />
+      <input id="search" type="text" placeholder="搜索风格名、品牌（如 ibm / 单一窗口）..." />
     </div>
   </header>
+
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="themes" id="tab-themes">视觉主题画廊</button>
+    <button class="tab-btn" data-tab="brands" id="tab-brands">大厂品牌规范 (DESIGN.md)</button>
+  </nav>
 
   <div class="filters" id="filters"></div>
   <main id="grid" class="grid"></main>
   <div id="toast">已复制 AI 调用指令</div>
 
   <script>
-    const BASE = './skills/anti-slop-design/references/hallmark/references/themes';
+    const THEMES_BASE = './skills/anti-slop-design/references/hallmark/references/themes';
+    const BRANDS_BASE = './skills/brand-design-systems/references/design-md/brands';
+
+    const BRAND_CAT_LABELS = {
+      'all': '全部品牌',
+      'enterprise-fintech': '企业与金融',
+      'ai-platform': 'AI 平台',
+      'dev-saas': '研发与 SaaS',
+      'consumer-hardware': '消费与硬件',
+      'media-other': '媒体与其他'
+    };
+
+    let activeTab = 'themes';
     let allThemes = [];
-    let currentGenre = 'all';
+    let allBrands = [];
+    let currentFilter = 'all';
 
     function showToast(msg) {
       const t = document.getElementById('toast');
@@ -169,104 +258,187 @@
       setTimeout(() => (t.style.opacity = 0), 1800);
     }
 
-    function copyPrompt(slug) {
-      const mdUrl = new URL(`${BASE}/${slug}.md`, window.location.href).href;
-      const text = `请严格按照以下设计规范执行页面视觉与排版：\n风格名称：${slug}\n规范路径：skills/anti-slop-design/references/hallmark/references/themes/${slug}.md\n在线规范：${mdUrl}`;
-      navigator.clipboard.writeText(text).then(() => showToast(`已复制 [${slug}] 的调用指令`));
+    function copyThemePrompt(slug, name) {
+      const relPath = `skills/anti-slop-design/references/hallmark/references/themes/${slug}.md`;
+      const mdUrl = new URL(`${THEMES_BASE}/${slug}.md`, window.location.href).href;
+      const text = `请严格按照以下设计规范执行页面视觉与排版：\n风格名称：${name} (${slug})\n规范路径：${relPath}\n在线规范：${mdUrl}`;
+      navigator.clipboard.writeText(text).then(() => showToast(`已复制 [${name}] 调用指令`));
+    }
+
+    function copyBrandPrompt(slug, name) {
+      const relPath = `skills/brand-design-systems/references/design-md/brands/${slug}.md`;
+      const mdUrl = new URL(`${BRANDS_BASE}/${slug}.md`, window.location.href).href;
+      const text = `请严格按照以下品牌 DESIGN.md 设计系统规范执行页面视觉与组件设计：\n品牌体系：${name} (${slug})\n规范路径：${relPath}\n在线规范：${mdUrl}`;
+      navigator.clipboard.writeText(text).then(() => showToast(`已复制 [${name}] DESIGN.md 指令`));
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
     }
 
     function renderFilters() {
-      const genres = ['all', ...Array.from(new Set(allThemes.map(t => t.genre).filter(Boolean)))];
       const container = document.getElementById('filters');
-      container.innerHTML = genres.map(g => `
-        <button class="filter-btn ${g === currentGenre ? 'active' : ''}" data-genre="${g}">
-          ${g === 'all' ? '全部风格' : g}
-        </button>
-      `).join('') + `<span class="count" id="count"></span>`;
+      if (activeTab === 'themes') {
+        const genres = ['all', ...Array.from(new Set(allThemes.map(t => t.genre).filter(Boolean)))];
+        container.innerHTML = genres.map(g => `
+          <button class="filter-btn ${g === currentFilter ? 'active' : ''}" data-filter="${g}">
+            ${g === 'all' ? '全部风格' : g}
+          </button>
+        `).join('') + `<span class="count" id="count"></span>`;
+      } else {
+        const cats = ['all', 'enterprise-fintech', 'dev-saas', 'ai-platform', 'consumer-hardware', 'media-other'];
+        container.innerHTML = cats.map(c => `
+          <button class="filter-btn ${c === currentFilter ? 'active' : ''}" data-filter="${c}">
+            ${BRAND_CAT_LABELS[c] || c}
+          </button>
+        `).join('') + `<span class="count" id="count"></span>`;
+      }
 
       container.querySelectorAll('.filter-btn').forEach(btn => {
         btn.addEventListener('click', () => {
-          currentGenre = btn.dataset.genre;
+          currentFilter = btn.dataset.filter;
           renderFilters();
           applyFilter();
         });
       });
     }
 
-    function render(list) {
+    function renderThemes(list) {
       const grid = document.getElementById('grid');
       const count = document.getElementById('count');
-      if (count) count.textContent = `共 ${list.length} 套主题`;
+      if (count) count.textContent = `共 ${list.length} 套视觉主题`;
 
       grid.innerHTML = list.map(item => `
         <div class="card">
-          <img class="thumb" loading="lazy" src="${BASE}/${item.slug}.jpg" alt="${item.slug}" onclick="window.open('${BASE}/${item.slug}.jpg', '_blank')" />
+          <img class="thumb" loading="lazy" src="${THEMES_BASE}/${item.slug}.jpg" alt="${escapeHtml(item.name)}" onclick="window.open('${THEMES_BASE}/${item.slug}.jpg', '_blank')" />
           <div class="info">
             <div class="title-row">
-              <div class="title">${item.name}</div>
-              ${item.face ? `<span class="font-tag">${item.face}</span>` : ''}
+              <div class="title">${escapeHtml(item.name)}</div>
+              ${item.face ? `<span class="font-tag">${escapeHtml(item.face)}</span>` : ''}
             </div>
             <div class="badges">
-              ${item.genre ? `<span class="badge">${item.genre}</span>` : ''}
-              ${item.posture ? `<span class="badge">${item.posture}</span>` : ''}
+              ${item.genre ? `<span class="badge">${escapeHtml(item.genre)}</span>` : ''}
+              ${item.posture ? `<span class="badge">${escapeHtml(item.posture)}</span>` : ''}
             </div>
-            <div class="desc">${item.desc}</div>
+            <div class="desc">${escapeHtml(item.desc)}</div>
             <div class="actions">
-              <button class="act primary" onclick="copyPrompt('${item.slug}')">一键复制给 AI</button>
-              <a class="btn" href="${BASE}/${item.slug}.md" target="_blank">查看规范</a>
+              <button class="act primary" onclick="copyThemePrompt('${item.slug}', '${escapeHtml(item.name)}')">一键复制给 AI</button>
+              <a class="btn" href="${THEMES_BASE}/${item.slug}.md" target="_blank">查看规范</a>
             </div>
           </div>
         </div>
       `).join('');
     }
 
-    function applyFilter() {
-      const q = document.getElementById('search').value.trim().toLowerCase();
-      const filtered = allThemes.filter(t => {
-        const matchGenre = currentGenre === 'all' || t.genre === currentGenre;
-        const matchQuery = !q || t.searchBlob.includes(q);
-        return matchGenre && matchQuery;
-      });
-      render(filtered);
+    function renderBrands(list) {
+      const grid = document.getElementById('grid');
+      const count = document.getElementById('count');
+      if (count) count.textContent = `共 ${list.length} 套品牌 DESIGN.md`;
+
+      grid.innerHTML = list.map(item => {
+        const isDark = item.mode === 'dark';
+        const bg = isDark ? '#111318' : '#f8fafc';
+        const fg = isDark ? '#f8fafc' : '#111827';
+        const pillBg = isDark ? 'rgba(255,255,255,0.12)' : 'rgba(15,23,42,0.08)';
+        const colors = item.colors && item.colors.length ? item.colors : ['#0f62fe', '#161616', '#f4f4f4'];
+
+        return `
+          <div class="card">
+            <div class="brand-preview" style="background:${bg}; color:${fg};">
+              <div class="brand-preview-top">
+                <div class="brand-monogram">${escapeHtml(item.name)}</div>
+                <span class="mode-pill" style="background:${pillBg}; color:${fg};">${isDark ? 'Dark' : 'Light'}</span>
+              </div>
+              <div class="swatches">
+                ${colors.map(c => `<div class="swatch" style="background:${c}" title="${c}"></div>`).join('')}
+              </div>
+            </div>
+            <div class="info">
+              <div class="title-row">
+                <div class="title">${escapeHtml(item.name)}</div>
+                <span class="font-tag">${escapeHtml(item.slug)}.md</span>
+              </div>
+              <div class="badges">
+                <span class="badge">${BRAND_CAT_LABELS[item.category] || item.category}</span>
+                ${colors.slice(0, 2).map(c => `<span class="badge">${c}</span>`).join('')}
+              </div>
+              <div class="desc">${escapeHtml(item.summary || '完整品牌 DESIGN.md 设计系统规范（色彩、排版、组件与布局）')}</div>
+              <div class="actions">
+                <button class="act primary" onclick="copyBrandPrompt('${item.slug}', '${escapeHtml(item.name)}')">一键复制给 AI</button>
+                <a class="btn" href="${BRANDS_BASE}/${item.slug}.md" target="_blank">查看 DESIGN.md</a>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
     }
 
-    fetch(`${BASE}/index.json`)
-      .then(r => r.json())
-      .then(data => {
-        const raw = Array.isArray(data)
-          ? data
-          : (data.themes || Object.entries(data).map(([k, v]) => ({ slug: k, ...(typeof v === 'object' ? v : {}) })));
+    function applyFilter() {
+      const q = document.getElementById('search').value.trim().toLowerCase();
+      if (activeTab === 'themes') {
+        const filtered = allThemes.filter(t => {
+          const matchCat = currentFilter === 'all' || t.genre === currentFilter;
+          const matchQuery = !q || t.searchBlob.includes(q);
+          return matchCat && matchQuery;
+        });
+        renderThemes(filtered);
+      } else {
+        const filtered = allBrands.filter(b => {
+          const matchCat = currentFilter === 'all' || b.category === currentFilter;
+          const matchQuery = !q || b.searchBlob.includes(q);
+          return matchCat && matchQuery;
+        });
+        renderBrands(filtered);
+      }
+    }
 
-        allThemes = raw.map(t => {
-          const slug = t.slug || t.id || t.name;
-          const name = t.name || t.title || slug;
-          const genre = t.genre || '';
-          const posture = t.posture || '';
-          const face = (t.display && t.display.face) || '';
-          const keywords = Array.isArray(t.keywords) ? t.keywords : [];
-          const desc = t.description || t.summary || t.vibe ||
-            (keywords.length ? keywords.slice(0, 6).join(' · ') : 'Hallmark 完整视觉主题规范（含配色、排版与组件状态）');
-
-          return {
-            slug,
-            name,
-            genre,
-            posture,
-            face,
-            desc,
-            searchBlob: [slug, name, genre, posture, face, desc, keywords.join(' ')].join(' ').toLowerCase()
-          };
-        }).filter(t => t.slug);
-
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeTab = btn.dataset.tab;
+        currentFilter = 'all';
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b === btn));
         renderFilters();
         applyFilter();
-      })
-      .catch(() => {
-        document.getElementById('grid').innerHTML =
-          '<p style="color:#9ca3af">加载 themes/index.json 失败，请通过本地服务器或 GitHub Pages 打开此页面。</p>';
       });
+    });
 
     document.getElementById('search').addEventListener('input', applyFilter);
+
+    Promise.all([
+      fetch(`${THEMES_BASE}/index.json`).then(r => r.json()),
+      fetch(`${BRANDS_BASE}/index.json`).then(r => r.json())
+    ]).then(([themesData, brandsData]) => {
+      const rawThemes = Array.isArray(themesData) ? themesData : (themesData.themes || []);
+      allThemes = rawThemes.map(t => {
+        const slug = t.slug || t.id || t.name;
+        const name = t.name || t.title || slug;
+        const genre = t.genre || '';
+        const posture = t.posture || '';
+        const face = (t.display && t.display.face) || '';
+        const keywords = Array.isArray(t.keywords) ? t.keywords : [];
+        const desc = t.description || t.summary || t.vibe ||
+          (keywords.length ? keywords.slice(0, 6).join(' · ') : 'Hallmark 完整视觉主题规范');
+        return {
+          slug, name, genre, posture, face, desc,
+          searchBlob: [slug, name, genre, posture, face, desc, keywords.join(' ')].join(' ').toLowerCase()
+        };
+      }).filter(t => t.slug);
+
+      const rawBrands = Array.isArray(brandsData) ? brandsData : (brandsData.brands || []);
+      allBrands = rawBrands.map(b => ({
+        ...b,
+        searchBlob: [b.slug, b.name, b.category, b.mode, b.summary, (b.colors || []).join(' ')].join(' ').toLowerCase()
+      }));
+
+      document.getElementById('tab-themes').textContent = `视觉主题画廊 (${allThemes.length})`;
+      document.getElementById('tab-brands').textContent = `大厂品牌规范 DESIGN.md (${allBrands.length})`;
+
+      renderFilters();
+      applyFilter();
+    }).catch(() => {
+      document.getElementById('grid').innerHTML =
+        '<p style="color:#9ca3af">加载索引失败，请通过本地服务器或 GitHub Pages 打开此页面。</p>';
+    });
   </script>
 </body>
 </html>

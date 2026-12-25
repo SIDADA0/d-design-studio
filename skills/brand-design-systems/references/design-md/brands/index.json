@@ -1,0 +1,1079 @@
+{
+  "brands": [
+    {
+      "slug": "airbnb",
+      "name": "Airbnb",
+      "category": "consumer-hardware",
+      "mode": "light",
+      "colors": [
+        "#ffffff",
+        "#ff385c",
+        "#222222",
+        "#460479",
+        "#92174d",
+        "#e00b41"
+      ],
+      "summary": "Airbnb's website is a warm, photography-forward marketplace that feels like flipping through a travel magazine where ...",
+      "path": "skills/brand-design-systems/references/design-md/brands/airbnb.md"
+    },
+    {
+      "slug": "airtable",
+      "name": "Airtable",
+      "category": "enterprise-fintech",
+      "mode": "light",
+      "colors": [
+        "#181d26",
+        "#1b61c9",
+        "#ffffff",
+        "#006400",
+        "#333333",
+        "#254fad"
+      ],
+      "summary": "Airtable's website is a clean, enterprise-friendly platform that communicates \"sophisticated simplicity\" through a wh...",
+      "path": "skills/brand-design-systems/references/design-md/brands/airtable.md"
+    },
+    {
+      "slug": "apple",
+      "name": "Apple",
+      "category": "dev-saas",
+      "mode": "dark",
+      "colors": [
+        "#000000",
+        "#f5f5f7",
+        "#1d1d1f",
+        "#0071e3",
+        "#0066cc",
+        "#2997ff"
+      ],
+      "summary": "Apple's website is a masterclass in controlled drama — vast expanses of pure black and near-white serve as cinematic ...",
+      "path": "skills/brand-design-systems/references/design-md/brands/apple.md"
+    },
+    {
+      "slug": "binance",
+      "name": "Binance.US",
+      "category": "enterprise-fintech",
+      "mode": "light",
+      "colors": [
+        "#222126",
+        "#f0b90b",
+        "#ffd000",
+        "#f8d12f",
+        "#d0980b",
+        "#1eaedb"
+      ],
+      "summary": "Binance.US radiates the polished urgency of a digital trading floor — a space where money moves and decisions happen ...",
+      "path": "skills/brand-design-systems/references/design-md/brands/binance.md"
+    },
+    {
+      "slug": "bmw",
+      "name": "BMW",
+      "category": "consumer-hardware",
+      "mode": "light",
+      "colors": [
+        "#1c69d4",
+        "#0653b6",
+        "#757575",
+        "#ffffff",
+        "#262626",
+        "#bbbbbb"
+      ],
+      "summary": "BMW's website is automotive engineering made visual — a design system that communicates precision, performance, and G...",
+      "path": "skills/brand-design-systems/references/design-md/brands/bmw.md"
+    },
+    {
+      "slug": "bugatti",
+      "name": "Bugatti",
+      "category": "dev-saas",
+      "mode": "dark",
+      "colors": [
+        "#000000",
+        "#ffffff",
+        "#999999",
+        "#0070cc"
+      ],
+      "summary": "Bugatti.com does not behave like a website — it behaves like a feature-length car film that a visitor happens to be s...",
+      "path": "skills/brand-design-systems/references/design-md/brands/bugatti.md"
+    },
+    {
+      "slug": "cal",
+      "name": "Cal.com",
+      "category": "enterprise-fintech",
+      "mode": "light",
+      "colors": [
+        "#242424",
+        "#898989",
+        "#111111",
+        "#ffffff",
+        "#0099ff",
+        "#3b82f6"
+      ],
+      "summary": "Cal.com's website is a masterclass in monochromatic restraint — a grayscale world where boldness comes not from color...",
+      "path": "skills/brand-design-systems/references/design-md/brands/cal.md"
+    },
+    {
+      "slug": "claude",
+      "name": "Claude (Anthropic)",
+      "category": "ai-platform",
+      "mode": "light",
+      "colors": [
+        "#f5f4ed",
+        "#c96442",
+        "#5e5d59",
+        "#87867f",
+        "#4d4c48",
+        "#f0eee6"
+      ],
+      "summary": "Claude's interface is a literary salon reimagined as a product page — warm, unhurried, and quietly intellectual. The ...",
+      "path": "skills/brand-design-systems/references/design-md/brands/claude.md"
+    },
+    {
+      "slug": "clay",
+      "name": "Clay",
+      "category": "dev-saas",
+      "mode": "light",
+      "colors": [
+        "#faf9f7",
+        "#dad4c8",
+        "#eee9df",
+        "#000000",
+        "#ffffff",
+        "#84e7a5"
+      ],
+      "summary": "Clay's website is a warm, playful celebration of color that treats B2B data enrichment like a craft rather than an en...",
+      "path": "skills/brand-design-systems/references/design-md/brands/clay.md"
+    },
+    {
+      "slug": "clickhouse",
+      "name": "ClickHouse",
+      "category": "dev-saas",
+      "mode": "dark",
+      "colors": [
+        "#000000",
+        "#414141",
+        "#faff69",
+        "#166534",
+        "#f4f692",
+        "#14572f"
+      ],
+      "summary": "ClickHouse's interface is a high-performance cockpit rendered in acid yellow-green on obsidian black — a design that ...",
+      "path": "skills/brand-design-systems/references/design-md/brands/clickhouse.md"
+    },
+    {
+      "slug": "cohere",
+      "name": "Cohere",
+      "category": "ai-platform",
+      "mode": "light",
+      "colors": [
+        "#d9d9dd",
+        "#e5e7eb",
+        "#1863dc",
+        "#000000",
+        "#212121",
+        "#17171c"
+      ],
+      "summary": "Cohere's interface is a polished enterprise command deck — confident, clean, and designed to make AI feel like seriou...",
+      "path": "skills/brand-design-systems/references/design-md/brands/cohere.md"
+    },
+    {
+      "slug": "coinbase",
+      "name": "Coinbase",
+      "category": "enterprise-fintech",
+      "mode": "light",
+      "colors": [
+        "#0052ff",
+        "#578bfa",
+        "#0a0b0d",
+        "#282b31",
+        "#eef0f3",
+        "#ffffff"
+      ],
+      "summary": "Coinbase's website is a clean, trustworthy crypto platform that communicates financial reliability through a blue-and...",
+      "path": "skills/brand-design-systems/references/design-md/brands/coinbase.md"
+    },
+    {
+      "slug": "composio",
+      "name": "Composio",
+      "category": "ai-platform",
+      "mode": "light",
+      "colors": [
+        "#0f0f0f",
+        "#0007cd",
+        "#00ffff",
+        "#0089ff",
+        "#0096ff",
+        "#000000"
+      ],
+      "summary": "Composio's interface is a nocturnal command center — a dense, developer-focused darkness punctuated by electric cyan ...",
+      "path": "skills/brand-design-systems/references/design-md/brands/composio.md"
+    },
+    {
+      "slug": "cursor",
+      "name": "Cursor",
+      "category": "ai-platform",
+      "mode": "dark",
+      "colors": [
+        "#f2f1ed",
+        "#26251e",
+        "#e6e5e0",
+        "#ebeae5",
+        "#cf2d56",
+        "#f54e00"
+      ],
+      "summary": "Cursor's website is a study in warm minimalism meets code-editor elegance. The entire experience is built on a warm o...",
+      "path": "skills/brand-design-systems/references/design-md/brands/cursor.md"
+    },
+    {
+      "slug": "elevenlabs",
+      "name": "ElevenLabs",
+      "category": "ai-platform",
+      "mode": "light",
+      "colors": [
+        "#ffffff",
+        "#f5f5f5",
+        "#f5f2ef",
+        "#777169",
+        "#000000",
+        "#4e4e4e"
+      ],
+      "summary": "ElevenLabs' website is a study in restrained elegance — a near-white canvas (#ffffff, #f5f5f5) where typography and s...",
+      "path": "skills/brand-design-systems/references/design-md/brands/elevenlabs.md"
+    },
+    {
+      "slug": "expo",
+      "name": "Expo",
+      "category": "dev-saas",
+      "mode": "dark",
+      "colors": [
+        "#f0f0f3",
+        "#000000",
+        "#60646c",
+        "#b0b4ba",
+        "#555860",
+        "#1c2024"
+      ],
+      "summary": "Expo's interface is a luminous, confidence-radiating developer platform built on the premise that tools for building ...",
+      "path": "skills/brand-design-systems/references/design-md/brands/expo.md"
+    },
+    {
+      "slug": "ferrari",
+      "name": "Ferrari",
+      "category": "dev-saas",
+      "mode": "light",
+      "colors": [
+        "#da291c",
+        "#303030",
+        "#8f8f8f",
+        "#d2d2d2",
+        "#fff200",
+        "#f6e500"
+      ],
+      "summary": "Ferrari's website is a digital editorial — a curated magazine where the Prancing Horse brand is presented with the gr...",
+      "path": "skills/brand-design-systems/references/design-md/brands/ferrari.md"
+    },
+    {
+      "slug": "figma",
+      "name": "Figma",
+      "category": "dev-saas",
+      "mode": "dark",
+      "colors": [
+        "#000000",
+        "#ffffff"
+      ],
+      "summary": "Figma's interface is the design tool that designed itself — a masterclass in typographic sophistication where a custo...",
+      "path": "skills/brand-design-systems/references/design-md/brands/figma.md"
+    },
+    {
+      "slug": "framer",
+      "name": "Framer",
+      "category": "dev-saas",
+      "mode": "dark",
+      "colors": [
+        "#000000",
+        "#0099ff",
+        "#ffffff",
+        "#a6a6a6",
+        "#090909",
+        "#0000ee"
+      ],
+      "summary": "Framer's website is a cinematic, tool-obsessed dark canvas that radiates the confidence of a design tool built by des...",
+      "path": "skills/brand-design-systems/references/design-md/brands/framer.md"
+    },
+    {
+      "slug": "hashicorp",
+      "name": "HashiCorp",
+      "category": "enterprise-fintech",
+      "mode": "light",
+      "colors": [
+        "#15181e",
+        "#0d0e12",
+        "#7b42bc",
+        "#ffcf25",
+        "#14c6cb",
+        "#1868f2"
+      ],
+      "summary": "HashiCorp's website is enterprise infrastructure made tangible — a design system that must communicate the complexity...",
+      "path": "skills/brand-design-systems/references/design-md/brands/hashicorp.md"
+    },
+    {
+      "slug": "ibm",
+      "name": "IBM",
+      "category": "enterprise-fintech",
+      "mode": "light",
+      "colors": [
+        "#ffffff",
+        "#161616",
+        "#0f62fe",
+        "#f4f4f4",
+        "#262626",
+        "#393939"
+      ],
+      "summary": "IBM's website is the digital embodiment of enterprise authority built on the Carbon Design System — a design language...",
+      "path": "skills/brand-design-systems/references/design-md/brands/ibm.md"
+    },
+    {
+      "slug": "intercom",
+      "name": "Intercom",
+      "category": "enterprise-fintech",
+      "mode": "light",
+      "colors": [
+        "#faf9f6",
+        "#111111",
+        "#ff5600",
+        "#dedbd6",
+        "#ffffff",
+        "#fe4c02"
+      ],
+      "summary": "Intercom's website is a warm, confident customer service platform that communicates \"AI-first helpdesk\" through a cle...",
+      "path": "skills/brand-design-systems/references/design-md/brands/intercom.md"
+    },
+    {
+      "slug": "kraken",
+      "name": "Kraken",
+      "category": "enterprise-fintech",
+      "mode": "light",
+      "colors": [
+        "#7132f5",
+        "#5741d8",
+        "#5b1ecf",
+        "#101114",
+        "#149e61",
+        "#686b82"
+      ],
+      "summary": "Kraken's website is a clean, trustworthy crypto exchange that uses purple as its commanding brand color. The design o...",
+      "path": "skills/brand-design-systems/references/design-md/brands/kraken.md"
+    },
+    {
+      "slug": "lamborghini",
+      "name": "Lamborghini",
+      "category": "dev-saas",
+      "mode": "dark",
+      "colors": [
+        "#000000",
+        "#ffc000",
+        "#ffffff",
+        "#917300",
+        "#ffce3e",
+        "#29abe2"
+      ],
+      "summary": "Lamborghini's website is a cathedral of darkness — a digital stage where jet-black surfaces stretch infinitely and ev...",
+      "path": "skills/brand-design-systems/references/design-md/brands/lamborghini.md"
+    },
+    {
+      "slug": "linear.app",
+      "name": "Linear",
+      "category": "dev-saas",
+      "mode": "light",
+      "colors": [
+        "#08090a",
+        "#f7f8f8",
+        "#5e6ad2",
+        "#7170ff",
+        "#0f1011",
+        "#191a1b"
+      ],
+      "summary": "Linear's website is a masterclass in dark-mode-first product design — a near-black canvas (#08090a) where content eme...",
+      "path": "skills/brand-design-systems/references/design-md/brands/linear.app.md"
+    },
+    {
+      "slug": "lovable",
+      "name": "Lovable",
+      "category": "ai-platform",
+      "mode": "light",
+      "colors": [
+        "#f7f4ed",
+        "#1c1c1c",
+        "#eceae4",
+        "#fcfbf8",
+        "#5f5f5d",
+        "#3b82f6"
+      ],
+      "summary": "Lovable's website radiates warmth through restraint. The entire page sits on a creamy, parchment-toned background (#f...",
+      "path": "skills/brand-design-systems/references/design-md/brands/lovable.md"
+    },
+    {
+      "slug": "mastercard",
+      "name": "Mastercard",
+      "category": "enterprise-fintech",
+      "mode": "light",
+      "colors": [
+        "#f3f0ee",
+        "#141413",
+        "#eb001b",
+        "#f79e1b",
+        "#cf4500",
+        "#f37338"
+      ],
+      "summary": "Mastercard's experience reads like a warm, editorial magazine built from soft stone and signal orange. The canvas is ...",
+      "path": "skills/brand-design-systems/references/design-md/brands/mastercard.md"
+    },
+    {
+      "slug": "meta",
+      "name": "Meta (Store)",
+      "category": "enterprise-fintech",
+      "mode": "light",
+      "colors": [
+        "#0064e0",
+        "#0143b5",
+        "#004bb9",
+        "#47a5fa",
+        "#1877f2",
+        "#d6311f"
+      ],
+      "summary": "The Meta Store is a product-forward retail experience built to sell hardware — Quest VR headsets, Ray-Ban Meta smart ...",
+      "path": "skills/brand-design-systems/references/design-md/brands/meta.md"
+    },
+    {
+      "slug": "minimax",
+      "name": "MiniMax",
+      "category": "ai-platform",
+      "mode": "light",
+      "colors": [
+        "#ffffff",
+        "#1456f0",
+        "#3b82f6",
+        "#60a5fa",
+        "#ea5ec1",
+        "#222222"
+      ],
+      "summary": "MiniMax's website is a clean, product-showcase platform for a Chinese AI technology company that bridges consumer-fri...",
+      "path": "skills/brand-design-systems/references/design-md/brands/minimax.md"
+    },
+    {
+      "slug": "mintlify",
+      "name": "Mintlify",
+      "category": "dev-saas",
+      "mode": "light",
+      "colors": [
+        "#ffffff",
+        "#0d0d0d",
+        "#18e299",
+        "#d4fae8",
+        "#0fa76e",
+        "#c37d0d"
+      ],
+      "summary": "Mintlify's website is a study in documentation-as-product design — a white, airy, information-rich surface that treat...",
+      "path": "skills/brand-design-systems/references/design-md/brands/mintlify.md"
+    },
+    {
+      "slug": "miro",
+      "name": "Miro",
+      "category": "dev-saas",
+      "mode": "light",
+      "colors": [
+        "#1c1c1e",
+        "#5b76fe",
+        "#00b473",
+        "#ffffff",
+        "#2a41b6",
+        "#ffc6c6"
+      ],
+      "summary": "Miro's website is a clean, collaborative-tool-forward platform that communicates \"visual thinking\" through generous w...",
+      "path": "skills/brand-design-systems/references/design-md/brands/miro.md"
+    },
+    {
+      "slug": "mistral.ai",
+      "name": "Mistral AI",
+      "category": "ai-platform",
+      "mode": "light",
+      "colors": [
+        "#fa520f",
+        "#ffd900",
+        "#ffa110",
+        "#fffaeb",
+        "#fb6424",
+        "#ff8105"
+      ],
+      "summary": "Mistral AI's interface is a sun-drenched landscape rendered in code — a warm, bold, unapologetically European design ...",
+      "path": "skills/brand-design-systems/references/design-md/brands/mistral.ai.md"
+    },
+    {
+      "slug": "mongodb",
+      "name": "MongoDB",
+      "category": "dev-saas",
+      "mode": "light",
+      "colors": [
+        "#001e2b",
+        "#00ed64",
+        "#b8c4c2",
+        "#00684a",
+        "#006cfa",
+        "#3860be"
+      ],
+      "summary": "MongoDB's website is a deep-forest-meets-terminal experience — a design system rooted in the darkest teal-black (#001...",
+      "path": "skills/brand-design-systems/references/design-md/brands/mongodb.md"
+    },
+    {
+      "slug": "nike",
+      "name": "Nike",
+      "category": "dev-saas",
+      "mode": "dark",
+      "colors": [
+        "#111111",
+        "#000000",
+        "#ffffff",
+        "#fafafa",
+        "#f5f5f5",
+        "#e5e5e5"
+      ],
+      "summary": "Nike.com is a kinetic retail cathedral — a site that channels the explosive energy of sport into a digital shopping e...",
+      "path": "skills/brand-design-systems/references/design-md/brands/nike.md"
+    },
+    {
+      "slug": "notion",
+      "name": "Notion",
+      "category": "enterprise-fintech",
+      "mode": "dark",
+      "colors": [
+        "#ffffff",
+        "#f6f5f4",
+        "#31302e",
+        "#615d59",
+        "#a39e98",
+        "#0075de"
+      ],
+      "summary": "Notion's website embodies the philosophy of the tool itself: a blank canvas that gets out of your way. The design sys...",
+      "path": "skills/brand-design-systems/references/design-md/brands/notion.md"
+    },
+    {
+      "slug": "nvidia",
+      "name": "NVIDIA",
+      "category": "consumer-hardware",
+      "mode": "dark",
+      "colors": [
+        "#000000",
+        "#ffffff",
+        "#76b900",
+        "#bff230",
+        "#df6500",
+        "#ef9100"
+      ],
+      "summary": "NVIDIA's website is a high-contrast, technology-forward experience that communicates raw computational power through ...",
+      "path": "skills/brand-design-systems/references/design-md/brands/nvidia.md"
+    },
+    {
+      "slug": "ollama",
+      "name": "Ollama",
+      "category": "ai-platform",
+      "mode": "dark",
+      "colors": [
+        "#000000",
+        "#ffffff",
+        "#262626",
+        "#090909",
+        "#fafafa",
+        "#e5e5e5"
+      ],
+      "summary": "Ollama's interface is radical minimalism taken to its logical conclusion — a pure-white void where content floats wit...",
+      "path": "skills/brand-design-systems/references/design-md/brands/ollama.md"
+    },
+    {
+      "slug": "opencode.ai",
+      "name": "OpenCode",
+      "category": "ai-platform",
+      "mode": "light",
+      "colors": [
+        "#201d1d",
+        "#fdfcfc",
+        "#9a9898",
+        "#007aff",
+        "#ff3b30",
+        "#30d158"
+      ],
+      "summary": "OpenCode's website embodies a terminal-native, monospace-first aesthetic that reflects its identity as an open source...",
+      "path": "skills/brand-design-systems/references/design-md/brands/opencode.ai.md"
+    },
+    {
+      "slug": "pinterest",
+      "name": "Pinterest",
+      "category": "dev-saas",
+      "mode": "light",
+      "colors": [
+        "#e60023",
+        "#91918c",
+        "#62625b",
+        "#e5e5e0",
+        "#211922",
+        "#103c25"
+      ],
+      "summary": "Pinterest's website is a warm, inspiration-driven canvas that treats visual discovery like a lifestyle magazine. The ...",
+      "path": "skills/brand-design-systems/references/design-md/brands/pinterest.md"
+    },
+    {
+      "slug": "playstation",
+      "name": "PlayStation",
+      "category": "dev-saas",
+      "mode": "light",
+      "colors": [
+        "#1eaedb",
+        "#0070cc",
+        "#d53b00",
+        "#000000",
+        "#ffffff",
+        "#1883fd"
+      ],
+      "summary": "PlayStation.com carries itself like the marketing wing of a premium consumer-electronics brand that happens to sell e...",
+      "path": "skills/brand-design-systems/references/design-md/brands/playstation.md"
+    },
+    {
+      "slug": "posthog",
+      "name": "PostHog",
+      "category": "enterprise-fintech",
+      "mode": "light",
+      "colors": [
+        "#fdfdf8",
+        "#f54e00",
+        "#1e1f23",
+        "#bfc1b7",
+        "#eeefe9",
+        "#4d4f46"
+      ],
+      "summary": "PostHog's website feels like a startup's internal wiki that escaped into the wild — warm, irreverent, and deliberatel...",
+      "path": "skills/brand-design-systems/references/design-md/brands/posthog.md"
+    },
+    {
+      "slug": "raycast",
+      "name": "Raycast",
+      "category": "enterprise-fintech",
+      "mode": "dark",
+      "colors": [
+        "#07080a",
+        "#ff6363",
+        "#ffffff",
+        "#55b3ff",
+        "#5fc992",
+        "#ffbc33"
+      ],
+      "summary": "Raycast's marketing site feels like the dark interior of a precision instrument — a Swiss watch case carved from obsi...",
+      "path": "skills/brand-design-systems/references/design-md/brands/raycast.md"
+    },
+    {
+      "slug": "renault",
+      "name": "Renault",
+      "category": "dev-saas",
+      "mode": "dark",
+      "colors": [
+        "#efdf00",
+        "#1883fd",
+        "#000000",
+        "#ffffff",
+        "#f8eb4c",
+        "#d9d9d6"
+      ],
+      "summary": "Renault's website is a vibrant digital showroom that balances French automotive elegance with bold, forward-leaning e...",
+      "path": "skills/brand-design-systems/references/design-md/brands/renault.md"
+    },
+    {
+      "slug": "replicate",
+      "name": "Replicate",
+      "category": "ai-platform",
+      "mode": "light",
+      "colors": [
+        "#ea2804",
+        "#202020",
+        "#2b9a66",
+        "#dd4425",
+        "#24292e",
+        "#ffffff"
+      ],
+      "summary": "Replicate's interface is a developer playground crackling with creative energy — a bold, high-contrast design that fe...",
+      "path": "skills/brand-design-systems/references/design-md/brands/replicate.md"
+    },
+    {
+      "slug": "resend",
+      "name": "Resend",
+      "category": "dev-saas",
+      "mode": "dark",
+      "colors": [
+        "#000000",
+        "#f0f0f0",
+        "#ffffff",
+        "#ff5900",
+        "#ff801f",
+        "#ffa057"
+      ],
+      "summary": "Resend's website is a dark, cinematic canvas that treats email infrastructure like a luxury product. The entire page ...",
+      "path": "skills/brand-design-systems/references/design-md/brands/resend.md"
+    },
+    {
+      "slug": "revolut",
+      "name": "Revolut",
+      "category": "enterprise-fintech",
+      "mode": "light",
+      "colors": [
+        "#e23b4a",
+        "#ec7e00",
+        "#00a87e",
+        "#494fdf",
+        "#e61e49",
+        "#191c1f"
+      ],
+      "summary": "Revolut's website is fintech confidence distilled into pixels — a design system that communicates \"your money is in c...",
+      "path": "skills/brand-design-systems/references/design-md/brands/revolut.md"
+    },
+    {
+      "slug": "runwayml",
+      "name": "Runway",
+      "category": "ai-platform",
+      "mode": "light",
+      "colors": [
+        "#767d88",
+        "#7d848e",
+        "#000000",
+        "#030303",
+        "#1a1a1a",
+        "#ffffff"
+      ],
+      "summary": "Runway's interface is a cinematic reel brought to life as a website — a dark, editorial, film-production-grade design...",
+      "path": "skills/brand-design-systems/references/design-md/brands/runwayml.md"
+    },
+    {
+      "slug": "sanity",
+      "name": "Sanity",
+      "category": "enterprise-fintech",
+      "mode": "dark",
+      "colors": [
+        "#0b0b0b",
+        "#212121",
+        "#353535",
+        "#797979",
+        "#b9b9b9",
+        "#ededed"
+      ],
+      "summary": "Sanity's website is a developer-content platform rendered as a nocturnal command center -- dark, precise, and deeply ...",
+      "path": "skills/brand-design-systems/references/design-md/brands/sanity.md"
+    },
+    {
+      "slug": "sentry",
+      "name": "Sentry",
+      "category": "dev-saas",
+      "mode": "light",
+      "colors": [
+        "#1f1633",
+        "#150f23",
+        "#c2ef4e",
+        "#79628c",
+        "#362d59",
+        "#6a5fc1"
+      ],
+      "summary": "Sentry's website is a dark-mode-first developer tool interface that speaks the language of code editors and terminal ...",
+      "path": "skills/brand-design-systems/references/design-md/brands/sentry.md"
+    },
+    {
+      "slug": "shopify",
+      "name": "Shopify",
+      "category": "enterprise-fintech",
+      "mode": "light",
+      "colors": [
+        "#02090a",
+        "#061a1c",
+        "#102620",
+        "#36f4a4",
+        "#c1fbd4",
+        "#d4f9e0"
+      ],
+      "summary": "Shopify.com is a dark-first digital theatre — a website that stages its commerce platform like a cinematic premiere. ...",
+      "path": "skills/brand-design-systems/references/design-md/brands/shopify.md"
+    },
+    {
+      "slug": "spacex",
+      "name": "SpaceX",
+      "category": "dev-saas",
+      "mode": "dark",
+      "colors": [
+        "#000000",
+        "#f0f0fa"
+      ],
+      "summary": "SpaceX's website is a full-screen cinematic experience that treats aerospace engineering like a film — every section ...",
+      "path": "skills/brand-design-systems/references/design-md/brands/spacex.md"
+    },
+    {
+      "slug": "spotify",
+      "name": "Spotify",
+      "category": "consumer-hardware",
+      "mode": "dark",
+      "colors": [
+        "#121212",
+        "#181818",
+        "#1f1f1f",
+        "#1ed760",
+        "#f3727f",
+        "#ffa42b"
+      ],
+      "summary": "Spotify's web interface is a dark, immersive music player that wraps listeners in a near-black cocoon (#121212, #1818...",
+      "path": "skills/brand-design-systems/references/design-md/brands/spotify.md"
+    },
+    {
+      "slug": "stripe",
+      "name": "Stripe",
+      "category": "enterprise-fintech",
+      "mode": "light",
+      "colors": [
+        "#ffffff",
+        "#061b31",
+        "#533afd",
+        "#ea2261",
+        "#f96bee",
+        "#1c1e54"
+      ],
+      "summary": "Stripe's website is the gold standard of fintech design -- a system that manages to feel simultaneously technical and...",
+      "path": "skills/brand-design-systems/references/design-md/brands/stripe.md"
+    },
+    {
+      "slug": "supabase",
+      "name": "Supabase",
+      "category": "dev-saas",
+      "mode": "light",
+      "colors": [
+        "#0f0f0f",
+        "#171717",
+        "#3ecf8e",
+        "#00c573",
+        "#898989",
+        "#fafafa"
+      ],
+      "summary": "Supabase's website is a dark-mode-native developer platform that channels the aesthetic of a premium code editor — de...",
+      "path": "skills/brand-design-systems/references/design-md/brands/supabase.md"
+    },
+    {
+      "slug": "superhuman",
+      "name": "Superhuman",
+      "category": "dev-saas",
+      "mode": "light",
+      "colors": [
+        "#1b1938",
+        "#e9e5dd",
+        "#cbb7fb",
+        "#292827",
+        "#714cb6",
+        "#ffffff"
+      ],
+      "summary": "Superhuman's website feels like opening a luxury envelope — predominantly white, immaculately clean, with a single dr...",
+      "path": "skills/brand-design-systems/references/design-md/brands/superhuman.md"
+    },
+    {
+      "slug": "tesla",
+      "name": "Tesla",
+      "category": "dev-saas",
+      "mode": "light",
+      "colors": [
+        "#3e6ae1",
+        "#ffffff",
+        "#f4f4f4",
+        "#171a20",
+        "#393c41",
+        "#5c5e62"
+      ],
+      "summary": "Tesla's website is an exercise in radical subtraction — a digital showroom where the product is everything and the in...",
+      "path": "skills/brand-design-systems/references/design-md/brands/tesla.md"
+    },
+    {
+      "slug": "theverge",
+      "name": "The Verge",
+      "category": "dev-saas",
+      "mode": "light",
+      "colors": [
+        "#131313",
+        "#3cffd0",
+        "#5200ff",
+        "#ffffff",
+        "#2d2d2d",
+        "#309875"
+      ],
+      "summary": "The Verge's 2024 redesign feels like somebody wired a Condé Nast magazine to a chiptune soundboard. The canvas is alm...",
+      "path": "skills/brand-design-systems/references/design-md/brands/theverge.md"
+    },
+    {
+      "slug": "together.ai",
+      "name": "Together AI",
+      "category": "ai-platform",
+      "mode": "light",
+      "colors": [
+        "#010120",
+        "#ef2cc1",
+        "#fc4c02",
+        "#bdbbff",
+        "#ffffff",
+        "#000000"
+      ],
+      "summary": "Together AI's interface is a pastel-gradient dreamscape built for enterprise AI infrastructure — a design that someho...",
+      "path": "skills/brand-design-systems/references/design-md/brands/together.ai.md"
+    },
+    {
+      "slug": "uber",
+      "name": "Uber",
+      "category": "ai-platform",
+      "mode": "dark",
+      "colors": [
+        "#000000",
+        "#ffffff",
+        "#e2e2e2",
+        "#f3f3f3",
+        "#efefef",
+        "#4b4b4b"
+      ],
+      "summary": "Uber's design language is a masterclass in confident minimalism -- a black-and-white universe where every pixel serve...",
+      "path": "skills/brand-design-systems/references/design-md/brands/uber.md"
+    },
+    {
+      "slug": "vercel",
+      "name": "Vercel",
+      "category": "dev-saas",
+      "mode": "light",
+      "colors": [
+        "#ffffff",
+        "#171717",
+        "#ff5b4f",
+        "#de1d8d",
+        "#0a72ef",
+        "#000000"
+      ],
+      "summary": "Vercel's website is the visual thesis of developer infrastructure made invisible — a design system so restrained it b...",
+      "path": "skills/brand-design-systems/references/design-md/brands/vercel.md"
+    },
+    {
+      "slug": "vodafone",
+      "name": "Vodafone",
+      "category": "dev-saas",
+      "mode": "light",
+      "colors": [
+        "#e60000",
+        "#25282b",
+        "#ffffff",
+        "#3860be",
+        "#ac1811",
+        "#f2f2f2"
+      ],
+      "summary": "Vodafone's corporate web system carries the confident, broadcast-scale presence of a global telecom brand — built aro...",
+      "path": "skills/brand-design-systems/references/design-md/brands/vodafone.md"
+    },
+    {
+      "slug": "voltagent",
+      "name": "VoltAgent",
+      "category": "ai-platform",
+      "mode": "light",
+      "colors": [
+        "#050507",
+        "#00d992",
+        "#3d3a39",
+        "#8b949e",
+        "#b8b3b0",
+        "#2fd6a1"
+      ],
+      "summary": "VoltAgent's interface is a deep-space command terminal for the AI age — a developer-facing darkness built on near-pur...",
+      "path": "skills/brand-design-systems/references/design-md/brands/voltagent.md"
+    },
+    {
+      "slug": "warp",
+      "name": "Warp",
+      "category": "dev-saas",
+      "mode": "light",
+      "colors": [
+        "#faf9f6",
+        "#353534",
+        "#868584",
+        "#afaeac",
+        "#666469",
+        "#454545"
+      ],
+      "summary": "Warp's website feels like sitting at a campfire in a deep forest — warm, dark, and alive with quiet confidence. Unlik...",
+      "path": "skills/brand-design-systems/references/design-md/brands/warp.md"
+    },
+    {
+      "slug": "webflow",
+      "name": "Webflow",
+      "category": "dev-saas",
+      "mode": "light",
+      "colors": [
+        "#146ef5",
+        "#080808",
+        "#7a3dff",
+        "#ed52cb",
+        "#00d722",
+        "#ff6b00"
+      ],
+      "summary": "Webflow's website is a visually rich, tool-forward platform that communicates \"design without code\" through clean whi...",
+      "path": "skills/brand-design-systems/references/design-md/brands/webflow.md"
+    },
+    {
+      "slug": "wired",
+      "name": "WIRED",
+      "category": "ai-platform",
+      "mode": "dark",
+      "colors": [
+        "#057dbc",
+        "#000000",
+        "#1a1a1a",
+        "#ffffff",
+        "#e2e8f0",
+        "#757575"
+      ],
+      "summary": "WIRED's homepage feels like a printed broadsheet that someone has plugged into a wall socket. The grid is dense, the ...",
+      "path": "skills/brand-design-systems/references/design-md/brands/wired.md"
+    },
+    {
+      "slug": "wise",
+      "name": "Wise",
+      "category": "enterprise-fintech",
+      "mode": "light",
+      "colors": [
+        "#0e0f0c",
+        "#9fe870",
+        "#163300",
+        "#e2f6d5",
+        "#cdffad",
+        "#054d28"
+      ],
+      "summary": "Wise's website is a bold, confident fintech platform that communicates \"money without borders\" through massive typogr...",
+      "path": "skills/brand-design-systems/references/design-md/brands/wise.md"
+    },
+    {
+      "slug": "x.ai",
+      "name": "xAI",
+      "category": "ai-platform",
+      "mode": "light",
+      "colors": [
+        "#1f2228",
+        "#ffffff",
+        "#000000"
+      ],
+      "summary": "xAI's website is a masterclass in dark-first, monospace-driven brutalist minimalism -- a design system that feels lik...",
+      "path": "skills/brand-design-systems/references/design-md/brands/x.ai.md"
+    },
+    {
+      "slug": "zapier",
+      "name": "Zapier",
+      "category": "enterprise-fintech",
+      "mode": "light",
+      "colors": [
+        "#fffefb",
+        "#201515",
+        "#ff4f00",
+        "#c5c0b1",
+        "#939084",
+        "#eceae3"
+      ],
+      "summary": "Zapier's website radiates warm, approachable professionalism. It rejects the cold monochrome minimalism of developer ...",
+      "path": "skills/brand-design-systems/references/design-md/brands/zapier.md"
+    }
+  ]
+}

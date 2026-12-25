@@ -1,6 +1,43 @@
 {
  "themes": [
   {
+   "name": "Civic Portal（政务单窗风）",
+   "slug": "civic-portal",
+   "genre": "modern-minimal",
+   "posture": "restrained",
+   "paper": {
+    "band": "light",
+    "L": 96.5,
+    "hue": 245
+   },
+   "display": {
+    "class": "grotesk-sans",
+    "face": "PingFang SC / Inter"
+   },
+   "accent": {
+    "band": "cool",
+    "hue": 248
+   },
+   "keywords": [
+    "single window",
+    "civic portal",
+    "government",
+    "trade",
+    "customs",
+    "declaration",
+    "enterprise workbench",
+    "high-density table",
+    "form",
+    "政务",
+    "单一窗口",
+    "国际贸易",
+    "海关",
+    "报关",
+    "申报",
+    "企业后台"
+   ]
+  },
+  {
    "name": "Almanac",
    "slug": "almanac",
    "genre": "editorial",
