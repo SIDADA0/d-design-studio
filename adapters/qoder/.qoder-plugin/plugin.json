@@ -1,0 +1,34 @@
+{
+  "name": "d-design-studio",
+  "displayName": "D'Design Studio",
+  "displayNameEn": "D'Design Studio",
+  "displayNameCn": "D'设计",
+  "version": "1.0.0",
+  "description": "Design & aesthetics toolkit: hand-drawn code art (anidoodle), papercraft scenes, Excalidraw storyboards, 15 MG motion styles, Lottie web animation, image restoration (rembg + Real-ESRGAN), anti-AI-slop design (Hallmark + unslop + humanizer-zh), brand design systems (design-md + Open Design), and premium PPT page image generation (general-ppt + zhu-style merged).",
+  "descriptionEn": "Design & aesthetics toolkit covering fast visual creation (hand-drawn animation, papercraft, storyboards, MG styles, Lottie) and quality polish (background removal, super-resolution, anti-AI-slop UI/copy redesign, brand design systems, premium PPT page images). Bundles verified open-source upstream skills and merges five prior standalone skills.",
+  "descriptionZh": "设计审美专家套件：快速出画面（anidoodle 手绘动效、papercraft 折纸场景、Excalidraw 分镜、15 种 MG 动效风格、Lottie 网页动画）+ 提质感去 AI 味（rembg 抠图、Real-ESRGAN 超分、Hallmark/unslop 界面去 AI 味、humanizer-zh 文案去 AI 味、68+151 品牌设计系统、PPT 高级感内容页图）。已合并 general-ppt、zhu-style-ppt、design-md、web-animation-design、humanizer-zh 五个旧技能。",
+  "author": {
+    "name": "DD"
+  },
+  "category": "design",
+  "tags": [
+    "design",
+    "animation",
+    "anti-ai-slop",
+    "branding",
+    "ppt",
+    "image-restoration"
+  ],
+  "skills": [
+    "./skills/design-router",
+    "./skills/handdrawn-motion",
+    "./skills/papercraft-scene",
+    "./skills/sketch-storyboard",
+    "./skills/mg-motion-styles",
+    "./skills/lottie-motion",
+    "./skills/image-restoration",
+    "./skills/anti-slop-design",
+    "./skills/brand-design-systems",
+    "./skills/ppt-page-image"
+  ]
+}

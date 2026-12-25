@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>D-Design Studio 风格规范画廊</title>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --card: #181b22;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #3b82f6;
+      --border: #272b36;
+      --chip: #222631;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 32px 24px 64px;
+    }
+    header {
+      max-width: 1280px;
+      margin: 0 auto 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      justify-content: space-between;
+      align-items: center;
+    }
+    h1 { font-size: 24px; font-weight: 600; }
+    .sub { color: var(--muted); font-size: 14px; margin-top: 4px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    #search {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 8px;
+      width: 260px;
+      font-size: 14px;
+      outline: none;
+    }
+    #search:focus { border-color: var(--accent); }
+    .filters {
+      max-width: 1280px;
+      margin: 0 auto 22px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .filter-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .filter-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .count { margin-left: auto; font-size: 12px; color: var(--muted); }
+    .grid {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform .15s, border-color .15s;
+    }
+    .card:hover { transform: translateY(-3px); border-color: #3f4656; }
+    .thumb {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      background: #111;
+      cursor: pointer;
+      display: block;
+    }
+    .info {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+    .title-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+    .title { font-size: 16px; font-weight: 600; text-transform: capitalize; }
+    .font-tag { font-size: 11px; color: var(--muted); white-space: nowrap; }
+    .badges { display: flex; flex-wrap: wrap; gap: 6px; }
+    .badge {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: var(--chip);
+      color: #cbd5e1;
+      border: 1px solid var(--border);
+    }
+    .desc { font-size: 12px; color: var(--muted); line-height: 1.5; flex: 1; }
+    .actions { display: flex; gap: 8px; margin-top: 4px; }
+    button.act, a.btn {
+      flex: 1;
+      text-align: center;
+      text-decoration: none;
+      font-size: 12px;
+      padding: 8px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--chip);
+      color: var(--text);
+      cursor: pointer;
+    }
+    button.act.primary { background: var(--accent); border-color: var(--accent); font-weight: 500; }
+    button.act:hover, a.btn:hover { opacity: 0.9; }
+    #toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #10b981;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 14px;
+      opacity: 0;
+      transition: opacity .2s;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>D-Design Studio 风格规范画廊</h1>
+      <div class="sub">可视化预览整体风格 · 一键复制 Prompt / 规范路径给任意 Agent</div>
+    </div>
+    <div class="controls">
+      <input id="search" type="text" placeholder="搜索风格名、分类或关键词..." />
+    </div>
+  </header>
+
+  <div class="filters" id="filters"></div>
+  <main id="grid" class="grid"></main>
+  <div id="toast">已复制 AI 调用指令</div>
+
+  <script>
+    const BASE = './skills/anti-slop-design/references/hallmark/references/themes';
+    let allThemes = [];
+    let currentGenre = 'all';
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.opacity = 1;
+      setTimeout(() => (t.style.opacity = 0), 1800);
+    }
+
+    function copyPrompt(slug) {
+      const mdUrl = new URL(`${BASE}/${slug}.md`, window.location.href).href;
+      const text = `请严格按照以下设计规范执行页面视觉与排版：\n风格名称：${slug}\n规范路径：skills/anti-slop-design/references/hallmark/references/themes/${slug}.md\n在线规范：${mdUrl}`;
+      navigator.clipboard.writeText(text).then(() => showToast(`已复制 [${slug}] 的调用指令`));
+    }
+
+    function renderFilters() {
+      const genres = ['all', ...Array.from(new Set(allThemes.map(t => t.genre).filter(Boolean)))];
+      const container = document.getElementById('filters');
+      container.innerHTML = genres.map(g => `
+        <button class="filter-btn ${g === currentGenre ? 'active' : ''}" data-genre="${g}">
+          ${g === 'all' ? '全部风格' : g}
+        </button>
+      `).join('') + `<span class="count" id="count"></span>`;
+
+      container.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentGenre = btn.dataset.genre;
+          renderFilters();
+          applyFilter();
+        });
+      });
+    }
+
+    function render(list) {
+      const grid = document.getElementById('grid');
+      const count = document.getElementById('count');
+      if (count) count.textContent = `共 ${list.length} 套主题`;
+
+      grid.innerHTML = list.map(item => `
+        <div class="card">
+          <img class="thumb" loading="lazy" src="${BASE}/${item.slug}.jpg" alt="${item.slug}" onclick="window.open('${BASE}/${item.slug}.jpg', '_blank')" />
+          <div class="info">
+            <div class="title-row">
+              <div class="title">${item.name}</div>
+              ${item.face ? `<span class="font-tag">${item.face}</span>` : ''}
+            </div>
+            <div class="badges">
+              ${item.genre ? `<span class="badge">${item.genre}</span>` : ''}
+              ${item.posture ? `<span class="badge">${item.posture}</span>` : ''}
+            </div>
+            <div class="desc">${item.desc}</div>
+            <div class="actions">
+              <button class="act primary" onclick="copyPrompt('${item.slug}')">一键复制给 AI</button>
+              <a class="btn" href="${BASE}/${item.slug}.md" target="_blank">查看规范</a>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function applyFilter() {
+      const q = document.getElementById('search').value.trim().toLowerCase();
+      const filtered = allThemes.filter(t => {
+        const matchGenre = currentGenre === 'all' || t.genre === currentGenre;
+        const matchQuery = !q || t.searchBlob.includes(q);
+        return matchGenre && matchQuery;
+      });
+      render(filtered);
+    }
+
+    fetch(`${BASE}/index.json`)
+      .then(r => r.json())
+      .then(data => {
+        const raw = Array.isArray(data)
+          ? data
+          : (data.themes || Object.entries(data).map(([k, v]) => ({ slug: k, ...(typeof v === 'object' ? v : {}) })));
+
+        allThemes = raw.map(t => {
+          const slug = t.slug || t.id || t.name;
+          const name = t.name || t.title || slug;
+          const genre = t.genre || '';
+          const posture = t.posture || '';
+          const face = (t.display && t.display.face) || '';
+          const keywords = Array.isArray(t.keywords) ? t.keywords : [];
+          const desc = t.description || t.summary || t.vibe ||
+            (keywords.length ? keywords.slice(0, 6).join(' · ') : 'Hallmark 完整视觉主题规范（含配色、排版与组件状态）');
+
+          return {
+            slug,
+            name,
+            genre,
+            posture,
+            face,
+            desc,
+            searchBlob: [slug, name, genre, posture, face, desc, keywords.join(' ')].join(' ').toLowerCase()
+          };
+        }).filter(t => t.slug);
+
+        renderFilters();
+        applyFilter();
+      })
+      .catch(() => {
+        document.getElementById('grid').innerHTML =
+          '<p style="color:#9ca3af">加载 themes/index.json 失败，请通过本地服务器或 GitHub Pages 打开此页面。</p>';
+      });
+
+    document.getElementById('search').addEventListener('input', applyFilter);
+  </script>
+</body>
+</html>
