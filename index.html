@@ -31,11 +31,12 @@
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: var(--sans); background: var(--bg); color: var(--text); padding: 40px 24px 72px; -webkit-font-smoothing: antialiased; }
+    body.modal-open { overflow: hidden; }
     header { max-width: 1280px; margin: 0 auto 24px; display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: flex-end; padding-bottom: 20px; border-bottom: 1px solid var(--border-strong); }
     .eyebrow { font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--cobalt); margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
     .eyebrow::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--cobalt); }
     h1 { font-family: var(--serif); font-size: 32px; font-weight: 600; letter-spacing: -.01em; line-height: 1.2; }
-    .sub { color: var(--muted); font-size: 14px; margin-top: 8px; max-width: 640px; line-height: 1.6; }
+    .sub { color: var(--muted); font-size: 14px; margin-top: 8px; max-width: 680px; line-height: 1.6; }
     .controls { display: flex; gap: 10px; }
     #search { background: var(--card); border: 1px solid var(--border-strong); color: var(--text); padding: 10px 14px; border-radius: 4px; width: 300px; font-family: var(--mono); font-size: 13px; outline: none; transition: border-color var(--t), box-shadow var(--t); }
     #search::placeholder { color: var(--muted); }
@@ -55,9 +56,14 @@
     .grid { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 20px; }
     .card { background: var(--card); border: 1px solid var(--border); border-radius: 6px; overflow: hidden; display: flex; flex-direction: column; transition: transform var(--t), border-color var(--t), box-shadow var(--t); }
     .card:hover { transform: translateY(-2px); border-color: var(--cobalt-border); box-shadow: 0 8px 24px rgba(21, 37, 184, 0.08); }
-    .thumb { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; background: var(--subtle); cursor: pointer; display: block; border-bottom: 1px solid var(--border); }
 
-    .brand-preview { width: 100%; aspect-ratio: 16 / 9; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; border-bottom: 1px solid var(--border); }
+    .thumb-wrap { position: relative; overflow: hidden; cursor: zoom-in; border-bottom: 1px solid var(--border); background: var(--subtle); }
+    .thumb { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; display: block; transition: transform .25s ease; }
+    .thumb-wrap:hover .thumb { transform: scale(1.02); }
+    .zoom-hint { position: absolute; right: 10px; bottom: 10px; background: rgba(15, 20, 43, 0.78); color: #fff; font-family: var(--mono); font-size: 10px; padding: 3px 8px; border-radius: 3px; opacity: 0; transition: opacity var(--t); pointer-events: none; }
+    .thumb-wrap:hover .zoom-hint { opacity: 1; }
+
+    .brand-preview { width: 100%; aspect-ratio: 16 / 9; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; border-bottom: 1px solid var(--border); cursor: pointer; }
     .brand-preview-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
     .brand-monogram { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
     .mode-pill { font-family: var(--mono); font-size: 10px; padding: 2px 8px; border-radius: 999px; }
@@ -74,10 +80,99 @@
     .desc { font-size: 13px; color: var(--text-2); line-height: 1.6; flex: 1; }
     .actions { display: flex; gap: 8px; margin-top: 4px; }
     button.act, a.btn { flex: 1; text-align: center; text-decoration: none; font-family: var(--sans); font-size: 12px; font-weight: 500; padding: 8px 10px; border-radius: 4px; border: 1px solid var(--border-strong); background: var(--card); color: var(--text); cursor: pointer; transition: all var(--t); }
-    a.btn:hover { border-color: var(--cobalt); color: var(--cobalt); }
+    button.act:hover, a.btn:hover { border-color: var(--cobalt); color: var(--cobalt); }
     button.act.primary { background: var(--cobalt); border-color: var(--cobalt); color: #fff; }
-    button.act.primary:hover { background: var(--cobalt-bright); border-color: var(--cobalt-bright); }
-    #toast { position: fixed; bottom: 24px; right: 24px; background: var(--cobalt); color: #fff; font-family: var(--mono); padding: 10px 16px; border-radius: 4px; font-size: 12px; opacity: 0; transition: opacity .2s; pointer-events: none; z-index: 99; }
+    button.act.primary:hover { background: var(--cobalt-bright); border-color: var(--cobalt-bright); color: #fff; }
+
+    /* ===== Lightbox (页内大图预览) ===== */
+    .overlay { position: fixed; inset: 0; background: rgba(10, 14, 30, 0.84); backdrop-filter: blur(6px); z-index: 1000; display: none; align-items: center; justify-content: center; padding: 24px; }
+    .overlay.open { display: flex; }
+    .lb-box { width: 100%; max-width: 1180px; max-height: 92vh; display: flex; flex-direction: column; background: var(--card); border-radius: 8px; overflow: hidden; border: 1px solid var(--border-strong); box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35); }
+    .lb-head { padding: 14px 20px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--card); }
+    .lb-title-wrap { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
+    .lb-title { font-family: var(--serif); font-size: 18px; font-weight: 600; }
+    .lb-meta { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+    .lb-actions { display: flex; gap: 8px; align-items: center; }
+    .icon-btn { background: var(--subtle); border: 1px solid var(--border-strong); color: var(--text); height: 32px; padding: 0 12px; border-radius: 4px; font-size: 12px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: all var(--t); text-decoration: none; }
+    .icon-btn:hover { border-color: var(--cobalt); color: var(--cobalt); }
+    .icon-btn.primary { background: var(--cobalt); border-color: var(--cobalt); color: #fff; }
+    .icon-btn.primary:hover { background: var(--cobalt-bright); color: #fff; }
+    .lb-stage { position: relative; flex: 1; min-height: 360px; max-height: calc(92vh - 110px); overflow: auto; background: #141824; display: flex; align-items: flex-start; justify-content: center; padding: 20px; }
+    .lb-stage img { max-width: 100%; height: auto; border-radius: 4px; box-shadow: 0 12px 32px rgba(0,0,0,0.45); cursor: zoom-in; transition: width .2s ease; }
+    .lb-stage img.zoomed { max-width: none; width: 150%; cursor: zoom-out; }
+    .lb-nav { position: fixed; top: 50%; transform: translateY(-50%); width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.25); background: rgba(15, 20, 43, 0.72); color: #fff; font-size: 20px; cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: 1005; }
+    .lb-nav:hover { background: var(--cobalt); border-color: var(--cobalt); }
+    .lb-prev { left: 18px; }
+    .lb-next { right: 18px; }
+    .lb-foot { padding: 10px 20px; border-top: 1px solid var(--border); background: var(--bg); font-family: var(--mono); font-size: 11px; color: var(--muted); display: flex; justify-content: space-between; align-items: center; }
+
+    /* ===== Spec Viewer (页内可视化规范详情弹窗) ===== */
+    .spec-box { width: 100%; max-width: 1120px; height: 90vh; display: flex; flex-direction: column; background: var(--bg); border-radius: 8px; overflow: hidden; border: 1px solid var(--border-strong); box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35); }
+    .spec-head { padding: 16px 24px; background: var(--card); border-bottom: 1px solid var(--border-strong); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .spec-head-left { display: flex; flex-direction: column; gap: 4px; }
+    .spec-eyebrow { font-family: var(--mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--cobalt); }
+    .spec-title { font-family: var(--serif); font-size: 22px; font-weight: 600; }
+    .spec-tabs { display: flex; gap: 6px; padding: 0 24px; background: var(--card); border-bottom: 1px solid var(--border); }
+    .spec-tab { background: transparent; border: none; border-bottom: 2px solid transparent; padding: 10px 14px; margin-bottom: -1px; font-size: 13px; font-weight: 500; color: var(--muted); cursor: pointer; }
+    .spec-tab.active { color: var(--cobalt); border-bottom-color: var(--cobalt); font-weight: 600; }
+    .spec-body { flex: 1; overflow-y: auto; padding: 24px; display: flex; flex-direction: column; gap: 20px; }
+
+    .spec-section { background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: 20px; }
+    .spec-section-title { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--cobalt); margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; }
+    .spec-section-title span.sub-note { color: var(--muted); text-transform: none; letter-spacing: 0; font-weight: 400; }
+
+    /* Visual Color Grid */
+    .color-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+    .color-chip { border: 1px solid var(--border); border-radius: 5px; overflow: hidden; cursor: pointer; transition: transform var(--t), border-color var(--t); background: var(--card); }
+    .color-chip:hover { transform: translateY(-2px); border-color: var(--cobalt); }
+    .color-swatch-lg { height: 56px; width: 100%; border-bottom: 1px solid var(--border); }
+    .color-meta { padding: 8px 10px; }
+    .color-name { font-size: 12px; font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .color-val { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* Typography Preview */
+    .type-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .type-card { background: var(--bg); border: 1px solid var(--border); border-radius: 5px; padding: 14px 16px; }
+    .type-role { font-family: var(--mono); font-size: 10px; color: var(--cobalt); text-transform: uppercase; margin-bottom: 6px; }
+    .type-sample { font-size: 24px; font-weight: 600; color: var(--text); margin-bottom: 6px; line-height: 1.25; }
+    .type-stack { font-family: var(--mono); font-size: 11px; color: var(--muted); word-break: break-all; }
+
+    /* Geometry / Radius / Shadow / Icon Tokens */
+    .token-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; }
+    .token-card { background: var(--bg); border: 1px solid var(--border); border-radius: 5px; padding: 12px; display: flex; align-items: center; gap: 12px; }
+    .radius-demo { width: 38px; height: 38px; background: var(--cobalt-tint); border: 2px solid var(--cobalt); flex-shrink: 0; }
+    .token-info { min-width: 0; }
+    .token-key { font-family: var(--mono); font-size: 11px; color: var(--text); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .token-val { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .icon-showcase { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+    .icon-sample { width: 42px; height: 42px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg); display: flex; align-items: center; justify-content: center; color: var(--cobalt); }
+    .spec-bullets { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .spec-bullets li { font-size: 13px; color: var(--text-2); line-height: 1.6; padding-left: 14px; position: relative; }
+    .spec-bullets li::before { content: "•"; position: absolute; left: 0; color: var(--cobalt); font-weight: 700; }
+
+    .spec-hero-preview { display: grid; grid-template-columns: 280px 1fr; gap: 20px; align-items: start; }
+    @media (max-width: 760px) { .spec-hero-preview { grid-template-columns: 1fr; } }
+    .spec-thumb { width: 100%; border-radius: 6px; border: 1px solid var(--border); cursor: zoom-in; }
+
+    /* Rendered Markdown Document */
+    .md-content { font-size: 14px; line-height: 1.75; color: var(--text-2); }
+    .md-content h1 { font-family: var(--serif); font-size: 24px; color: var(--text); margin: 0 0 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+    .md-content h2 { font-family: var(--serif); font-size: 18px; color: var(--text); margin: 22px 0 10px; padding-left: 10px; border-left: 3px solid var(--cobalt); }
+    .md-content h3 { font-size: 15px; color: var(--text); margin: 16px 0 8px; font-weight: 600; }
+    .md-content p { margin: 8px 0; }
+    .md-content ul, .md-content ol { margin: 8px 0 12px 20px; }
+    .md-content li { margin: 4px 0; }
+    .md-content blockquote { margin: 12px 0; padding: 10px 14px; background: var(--cobalt-tint); border-left: 3px solid var(--cobalt); color: var(--text); border-radius: 0 4px 4px 0; }
+    .md-content code { font-family: var(--mono); font-size: 12px; background: var(--subtle); color: var(--cobalt-deep); padding: 2px 5px; border-radius: 3px; }
+    .md-content pre { margin: 12px 0; padding: 14px 16px; background: #101424; color: #e2e8f0; border-radius: 6px; overflow-x: auto; font-family: var(--mono); font-size: 12px; line-height: 1.6; }
+    .md-content pre code { background: none; color: inherit; padding: 0; }
+    .md-content table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13px; }
+    .md-content th, .md-content td { border: 1px solid var(--border-strong); padding: 8px 10px; text-align: left; }
+    .md-content th { background: var(--subtle); color: var(--text); font-weight: 600; }
+    .inline-dot { display: inline-block; width: 11px; height: 11px; border-radius: 2px; border: 1px solid rgba(0,0,0,0.2); vertical-align: -1px; margin-right: 4px; }
+
+    #toast { position: fixed; bottom: 24px; right: 24px; background: var(--cobalt); color: #fff; font-family: var(--mono); padding: 10px 16px; border-radius: 4px; font-size: 12px; opacity: 0; transition: opacity .2s; pointer-events: none; z-index: 2000; }
     footer { max-width: 1280px; margin: 48px auto 0; padding-top: 16px; border-top: 1px solid var(--border); font-family: var(--mono); font-size: 11px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
     footer .aqua { background: var(--aqua); color: var(--aqua-ink); padding: 1px 8px; border-radius: 999px; }
   </style>
@@ -87,7 +182,7 @@
     <div>
       <div class="eyebrow">D-DESIGN STUDIO // 2027 LUMINOUS BLUE</div>
       <h1>风格规范画廊</h1>
-      <div class="sub">可视化预览整体风格 · 收录 Hallmark 视觉主题 + 政务单窗风 + 68 套大厂 DESIGN.md</div>
+      <div class="sub">点击样张可页内高清放大 · 点开规范可直接查看配色、字体、圆角、Icon 与完整设计系统参数</div>
     </div>
     <div class="controls">
       <input id="search" type="text" placeholder="search: ibm / 单一窗口 / cobalt" />
@@ -103,7 +198,57 @@
   <div class="filters" id="filters"></div>
   <main id="grid" class="grid"></main>
   <footer><span>© D-Design Studio · 钴蓝 #1525B8 · Luminous Blue</span><span class="aqua">Aqua Splash 点缀</span></footer>
-  <div id="toast">已复制 AI 调用指令</div>
+
+  <!-- Lightbox 大图预览 -->
+  <div class="overlay" id="lightbox" onclick="if(event.target===this) closeLightbox()">
+    <button class="lb-nav lb-prev" onclick="stepLightbox(-1)" title="上一张 (←)">‹</button>
+    <button class="lb-nav lb-next" onclick="stepLightbox(1)" title="下一张 (→)">›</button>
+    <div class="lb-box">
+      <div class="lb-head">
+        <div class="lb-title-wrap">
+          <div class="lb-title" id="lb-title"></div>
+          <span class="lb-meta" id="lb-meta"></span>
+        </div>
+        <div class="lb-actions">
+          <button class="icon-btn" id="lb-spec-btn">查看设计规范</button>
+          <button class="icon-btn primary" id="lb-copy-btn">一键复制给 AI</button>
+          <button class="icon-btn" onclick="closeLightbox()">关闭 (Esc)</button>
+        </div>
+      </div>
+      <div class="lb-stage">
+        <img id="lb-img" alt="" onclick="this.classList.toggle('zoomed')" title="点击切换 150% 放大 / 适应窗口" />
+      </div>
+      <div class="lb-foot">
+        <span id="lb-desc"></span>
+        <span>提示：点击图片可放大细节 · 键盘 ← / → 切换 · Esc 关闭</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Spec Viewer 可视化设计规范详情 -->
+  <div class="overlay" id="spec-modal" onclick="if(event.target===this) closeSpec()">
+    <div class="spec-box">
+      <div class="spec-head">
+        <div class="spec-head-left">
+          <div class="spec-eyebrow" id="spec-eyebrow">DESIGN SYSTEM SPECIFICATION</div>
+          <div class="spec-title" id="spec-title">加载中...</div>
+        </div>
+        <div class="lb-actions">
+          <button class="icon-btn primary" id="spec-copy-ai">一键复制给 AI</button>
+          <button class="icon-btn" id="spec-copy-md">复制原文 MD</button>
+          <a class="icon-btn" id="spec-raw-link" target="_blank" rel="noopener">打开原始 .md</a>
+          <button class="icon-btn" onclick="closeSpec()">关闭 (Esc)</button>
+        </div>
+      </div>
+      <div class="spec-tabs">
+        <button class="spec-tab active" data-spec-view="visual" onclick="switchSpecView('visual')">设计系统参数（色彩 / 字体 / 几何 / Icon）</button>
+        <button class="spec-tab" data-spec-view="doc" onclick="switchSpecView('doc')">完整规范文档</button>
+      </div>
+      <div class="spec-body" id="spec-body"></div>
+    </div>
+  </div>
+
+  <div id="toast">已复制</div>
 
   <script>
     const THEMES_BASE = './skills/anti-slop-design/references/hallmark/references/themes';
@@ -120,9 +265,13 @@
 
     let activeTab = 'themes';
     let allThemes = [];
+    let filteredThemes = [];
     let allBrands = [];
     let allResources = [];
     let currentFilter = 'all';
+    let lbIndex = -1;
+    let currentSpecData = null;
+    let currentSpecView = 'visual';
 
     function showToast(msg) {
       const t = document.getElementById('toast');
@@ -131,24 +280,395 @@
       setTimeout(() => (t.style.opacity = 0), 1800);
     }
 
+    function copyText(text, label) {
+      navigator.clipboard.writeText(text).then(() => showToast(label || `已复制: ${text}`));
+    }
+
     function copyThemePrompt(slug, name) {
       const relPath = `skills/anti-slop-design/references/hallmark/references/themes/${slug}.md`;
       const mdUrl = new URL(`${THEMES_BASE}/${slug}.md`, window.location.href).href;
       const text = `请严格按照以下设计规范执行页面视觉与排版：\n风格名称：${name} (${slug})\n规范路径：${relPath}\n在线规范：${mdUrl}`;
-      navigator.clipboard.writeText(text).then(() => showToast(`已复制 [${name}] 调用指令`));
+      copyText(text, `已复制 [${name}] 调用指令`);
     }
 
     function copyBrandPrompt(slug, name) {
       const relPath = `skills/brand-design-systems/references/design-md/brands/${slug}.md`;
       const mdUrl = new URL(`${BRANDS_BASE}/${slug}.md`, window.location.href).href;
       const text = `请严格按照以下品牌 DESIGN.md 设计系统规范执行页面视觉与组件设计：\n品牌体系：${name} (${slug})\n规范路径：${relPath}\n在线规范：${mdUrl}`;
-      navigator.clipboard.writeText(text).then(() => showToast(`已复制 [${name}] DESIGN.md 指令`));
+      copyText(text, `已复制 [${name}] DESIGN.md 指令`);
     }
 
     function escapeHtml(str) {
       return String(str || '').replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
     }
 
+    /* ===== Lightbox Logic ===== */
+    function openLightboxBySlug(slug) {
+      const idx = filteredThemes.findIndex(t => t.slug === slug);
+      lbIndex = idx >= 0 ? idx : allThemes.findIndex(t => t.slug === slug);
+      if (lbIndex < 0) return;
+      renderLightbox();
+      document.getElementById('lightbox').classList.add('open');
+      document.body.classList.add('modal-open');
+    }
+
+    function renderLightbox() {
+      const list = filteredThemes.length ? filteredThemes : allThemes;
+      const item = list[lbIndex];
+      if (!item) return;
+      const img = document.getElementById('lb-img');
+      img.classList.remove('zoomed');
+      img.src = `${THEMES_BASE}/${item.slug}.jpg`;
+      img.alt = item.name;
+      document.getElementById('lb-title').textContent = item.name;
+      document.getElementById('lb-meta').textContent = `${lbIndex + 1} / ${list.length} · ${item.genre || ''} · ${item.face || item.slug}`;
+      document.getElementById('lb-desc').textContent = item.desc;
+      document.getElementById('lb-copy-btn').onclick = () => copyThemePrompt(item.slug, item.name);
+      document.getElementById('lb-spec-btn').onclick = () => { closeLightbox(); openSpec('theme', item.slug); };
+    }
+
+    function stepLightbox(delta) {
+      const list = filteredThemes.length ? filteredThemes : allThemes;
+      if (!list.length) return;
+      lbIndex = (lbIndex + delta + list.length) % list.length;
+      renderLightbox();
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+      if (!document.getElementById('spec-modal').classList.contains('open')) {
+        document.body.classList.remove('modal-open');
+      }
+    }
+
+    /* ===== Spec Parser & Visualizer ===== */
+    function parseDesignTokens(md) {
+      const colors = [];
+      const seenColors = new Set();
+      const addColor = (name, value) => {
+        const v = value.trim();
+        const key = (name + '|' + v).toLowerCase();
+        if (!v || seenColors.has(v.toLowerCase()) && seenColors.has(key)) return;
+        if (colors.some(c => c.value.toLowerCase() === v.toLowerCase() && c.name === name)) return;
+        seenColors.add(v.toLowerCase());
+        seenColors.add(key);
+        colors.push({ name: name || v, value: v });
+      };
+
+      // 1. Parse CSS custom properties in :root / css blocks
+      const cssVarRe = /(--[a-zA-Z0-9-]+)\s*:\s*([^;\n}]+);/g;
+      const fonts = [];
+      const radii = [];
+      const shadows = [];
+      const layoutVars = [];
+      let m;
+      while ((m = cssVarRe.exec(md)) !== null) {
+        const k = m[1].trim();
+        const v = m[2].trim();
+        if (/color|bg|ink|paper|accent|surface|rule|nav|topbar|sidebar|row|chip|status/i.test(k) && /^(#|oklch|rgb|hsl)/i.test(v)) {
+          addColor(k.replace(/^--/, ''), v);
+        } else if (/font/i.test(k)) {
+          fonts.push({ role: k.replace(/^--/, ''), stack: v });
+        } else if (/radius/i.test(k)) {
+          radii.push({ key: k.replace(/^--/, ''), value: v });
+        } else if (/shadow/i.test(k)) {
+          shadows.push({ key: k.replace(/^--/, ''), value: v });
+        } else if (/h$|w$|spacing|gap|cell|cut|tracking|weight/i.test(k)) {
+          layoutVars.push({ key: k.replace(/^--/, ''), value: v });
+        }
+      }
+
+      // 2. Parse Markdown named hex bullets: - **Name** (`#0f62fe`) or `Name`: #0f62fe
+      const namedHexRe = /\*\*([^*]{2,40})\*\*\s*(?:\([^)]*?)?`?(#[0-9a-fA-F]{6})\b/g;
+      while ((m = namedHexRe.exec(md)) !== null) {
+        addColor(m[1].trim(), m[2].toLowerCase());
+      }
+
+      // 3. Fallback: standalone hex codes
+      if (colors.length < 4) {
+        const hexRe = /#[0-9a-fA-F]{6}\b/g;
+        while ((m = hexRe.exec(md)) !== null) {
+          addColor(m[0].toLowerCase(), m[0].toLowerCase());
+        }
+      }
+
+      // 4. Parse typography mentions from prose if no CSS font vars
+      if (!fonts.length) {
+        const fontLines = md.split('\n').filter(l => /(font|typeface|typography|sans-serif|serif|mono|inter|plex|grotesk|pingfang|yahei|helvetica)/i.test(l) && /^[-*#\s]/.test(l)).slice(0, 4);
+        fontLines.forEach((l, i) => {
+          const clean = l.replace(/^[-*#\s]+/, '').replace(/\*\*/g, '').trim();
+          fonts.push({ role: `Typography ${i + 1}`, stack: clean.slice(0, 120) });
+        });
+      }
+
+      // 5. Parse radius / border / icon / component rules from prose
+      const iconNotes = [];
+      const componentNotes = [];
+      const lines = md.split('\n');
+      for (const raw of lines) {
+        const l = raw.trim();
+        if (!l || l.startsWith('```') || l.startsWith('---')) continue;
+        if (/(icon|svg|lucide|stroke|glyph|chevron|arrow|badge|pill|图标|徽章)/i.test(l) && l.length > 12 && l.length < 220) {
+          iconNotes.push(l.replace(/^[-*#>\s]+/, '').replace(/\*\*/g, ''));
+        }
+        if (/(button|card|table|form|input|nav|sidebar|radius|border|shadow|anti-pattern|禁止|圆角|阴影|表格|表单)/i.test(l) && l.length > 14 && l.length < 220) {
+          componentNotes.push(l.replace(/^[-*#>\s]+/, '').replace(/\*\*/g, ''));
+        }
+      }
+
+      return {
+        colors: colors.slice(0, 24),
+        fonts: fonts.slice(0, 6),
+        radii: radii.slice(0, 8),
+        shadows: shadows.slice(0, 4),
+        layoutVars: layoutVars.slice(0, 8),
+        iconNotes: Array.from(new Set(iconNotes)).slice(0, 6),
+        componentNotes: Array.from(new Set(componentNotes)).slice(0, 8)
+      };
+    }
+
+    function renderMarkdown(md) {
+      // Strip YAML frontmatter for cleaner reading
+      let src = md.replace(/^---\n[\s\S]*?\n---\n/, '').trim();
+      const blocks = [];
+      // Extract fenced code blocks first
+      src = src.replace(/```(\w*)\n([\s\S]*?)```/g, (_, lang, code) => {
+        const idx = blocks.length;
+        blocks.push(`<pre><code>${escapeHtml(code.trimEnd())}</code></pre>`);
+        return `@@BLOCK_${idx}@@`;
+      });
+
+      const inlineFmt = (txt) => {
+        let s = escapeHtml(txt);
+        s = s.replace(/`([^`]+)`/g, (_, c) => {
+          const dot = /^#[0-9a-fA-F]{6}$/.test(c.trim()) ? `<span class="inline-dot" style="background:${c.trim()}"></span>` : '';
+          return `<code>${dot}${c}</code>`;
+        });
+        s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+        s = s.replace(/\*([^*]+)\*/g, '<em>$1</em>');
+        return s;
+      };
+
+      const lines = src.split('\n');
+      let html = '';
+      let inUl = false, inOl = false;
+      const closeLists = () => {
+        if (inUl) { html += '</ul>'; inUl = false; }
+        if (inOl) { html += '</ol>'; inOl = false; }
+      };
+
+      for (let i = 0; i < lines.length; i++) {
+        const line = lines[i];
+        const trimmed = line.trim();
+        if (!trimmed) { closeLists(); continue; }
+        const bMatch = trimmed.match(/^@@BLOCK_(\d+)@@$/);
+        if (bMatch) { closeLists(); html += blocks[Number(bMatch[1])]; continue; }
+        if (trimmed.startsWith('### ')) { closeLists(); html += `<h3>${inlineFmt(trimmed.slice(4))}</h3>`; continue; }
+        if (trimmed.startsWith('## ')) { closeLists(); html += `<h2>${inlineFmt(trimmed.slice(3))}</h2>`; continue; }
+        if (trimmed.startsWith('# ')) { closeLists(); html += `<h1>${inlineFmt(trimmed.slice(2))}</h1>`; continue; }
+        if (trimmed.startsWith('> ')) { closeLists(); html += `<blockquote>${inlineFmt(trimmed.slice(2))}</blockquote>`; continue; }
+        if (/^[-*]\s+/.test(trimmed)) {
+          if (inOl) { html += '</ol>'; inOl = false; }
+          if (!inUl) { html += '<ul>'; inUl = true; }
+          html += `<li>${inlineFmt(trimmed.replace(/^[-*]\s+/, ''))}</li>`;
+          continue;
+        }
+        if (/^\d+\.\s+/.test(trimmed)) {
+          if (inUl) { html += '</ul>'; inUl = false; }
+          if (!inOl) { html += '<ol>'; inOl = true; }
+          html += `<li>${inlineFmt(trimmed.replace(/^\d+\.\s+/, ''))}</li>`;
+          continue;
+        }
+        closeLists();
+        html += `<p>${inlineFmt(trimmed)}</p>`;
+      }
+      closeLists();
+      return html;
+    }
+
+    async function openSpec(type, slug) {
+      const isTheme = type === 'theme';
+      const item = isTheme ? allThemes.find(t => t.slug === slug) : allBrands.find(b => b.slug === slug);
+      if (!item) return;
+
+      const mdPath = isTheme ? `${THEMES_BASE}/${slug}.md` : `${BRANDS_BASE}/${slug}.md`;
+      const modal = document.getElementById('spec-modal');
+      document.getElementById('spec-eyebrow').textContent = isTheme ? `THEME SPECIFICATION · ${slug.toUpperCase()}` : `BRAND DESIGN.MD · ${slug.toUpperCase()}`;
+      document.getElementById('spec-title').textContent = item.name;
+      document.getElementById('spec-raw-link').href = mdPath;
+      document.getElementById('spec-copy-ai').onclick = () => isTheme ? copyThemePrompt(slug, item.name) : copyBrandPrompt(slug, item.name);
+      document.getElementById('spec-body').innerHTML = '<div class="spec-section">正在加载设计系统规范...</div>';
+
+      currentSpecView = 'visual';
+      document.querySelectorAll('.spec-tab').forEach(t => t.classList.toggle('active', t.dataset.specView === 'visual'));
+      modal.classList.add('open');
+      document.body.classList.add('modal-open');
+
+      try {
+        const res = await fetch(mdPath);
+        const md = await res.text();
+        const tokens = parseDesignTokens(md);
+        currentSpecData = { type, slug, item, md, tokens, imgUrl: isTheme ? `${THEMES_BASE}/${slug}.jpg` : null };
+        document.getElementById('spec-copy-md').onclick = () => copyText(md, `已复制 [${item.name}] 完整 Markdown`);
+        renderSpecBody();
+      } catch (e) {
+        document.getElementById('spec-body').innerHTML = '<div class="spec-section">加载规范文件失败，请直接点击右上角「打开原始 .md」。</div>';
+      }
+    }
+
+    function switchSpecView(view) {
+      currentSpecView = view;
+      document.querySelectorAll('.spec-tab').forEach(t => t.classList.toggle('active', t.dataset.specView === view));
+      renderSpecBody();
+    }
+
+    function renderSpecBody() {
+      if (!currentSpecData) return;
+      const { type, item, md, tokens, imgUrl } = currentSpecData;
+      const body = document.getElementById('spec-body');
+
+      if (currentSpecView === 'doc') {
+        body.innerHTML = `<div class="spec-section md-content">${renderMarkdown(md)}</div>`;
+        return;
+      }
+
+      const accentColor = (tokens.colors.find(c => /accent|primary|blue|cobalt|topbar|link/i.test(c.name)) || tokens.colors[0] || { value: '#1525B8' }).value;
+
+      // 1. Overview Section
+      const overviewHtml = imgUrl ? `
+        <div class="spec-section">
+          <div class="spec-section-title">视觉样张与定位 <span class="sub-note">点击左侧样张可全屏放大</span></div>
+          <div class="spec-hero-preview">
+            <img class="spec-thumb" src="${imgUrl}" alt="${escapeHtml(item.name)}" onclick="closeSpec(); openLightboxBySlug('${item.slug}')" />
+            <div>
+              <div class="badges" style="margin-bottom:10px;">
+                ${item.genre ? `<span class="badge">${escapeHtml(item.genre)}</span>` : ''}
+                ${item.posture ? `<span class="badge">${escapeHtml(item.posture)}</span>` : ''}
+                ${item.face ? `<span class="badge">${escapeHtml(item.face)}</span>` : ''}
+              </div>
+              <p class="desc" style="font-size:14px;">${escapeHtml(item.desc)}</p>
+            </div>
+          </div>
+        </div>` : `
+        <div class="spec-section">
+          <div class="spec-section-title">品牌设计系统概览</div>
+          <div class="badges" style="margin-bottom:10px;">
+            <span class="badge">${BRAND_CAT_LABELS[item.category] || item.category}</span>
+            <span class="badge">${item.mode === 'dark' ? 'Dark Mode' : 'Light Mode'}</span>
+            <span class="badge">${escapeHtml(item.slug)}.md</span>
+          </div>
+          <p class="desc" style="font-size:14px;">${escapeHtml(item.summary || '完整品牌 DESIGN.md 设计系统规范')}</p>
+        </div>`;
+
+      // 2. Color Palette Section
+      const colorsHtml = tokens.colors.length ? `
+        <div class="spec-section">
+          <div class="spec-section-title">色彩系统 · Color Palette (${tokens.colors.length}) <span class="sub-note">点击任意色卡复制色值</span></div>
+          <div class="color-grid">
+            ${tokens.colors.map(c => `
+              <div class="color-chip" onclick="copyText('${escapeHtml(c.value)}', '已复制色值 ${escapeHtml(c.value)}')">
+                <div class="color-swatch-lg" style="background:${escapeHtml(c.value)};"></div>
+                <div class="color-meta">
+                  <div class="color-name" title="${escapeHtml(c.name)}">${escapeHtml(c.name)}</div>
+                  <div class="color-val" title="${escapeHtml(c.value)}">${escapeHtml(c.value)}</div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>` : '';
+
+      // 3. Typography Section
+      const fontsHtml = tokens.fonts.length ? `
+        <div class="spec-section">
+          <div class="spec-section-title">字体与排版 · Typography</div>
+          <div class="type-grid">
+            ${tokens.fonts.map(f => `
+              <div class="type-card">
+                <div class="type-role">${escapeHtml(f.role)}</div>
+                <div class="type-sample" style="font-family:${/font-/i.test(f.role) ? escapeHtml(f.stack) : 'inherit'}">Aa 汉字 0123456789</div>
+                <div class="type-stack">${escapeHtml(f.stack)}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>` : '';
+
+      // 4. Radius, Shadows & Layout Metrics
+      const geomHtml = (tokens.radii.length || tokens.layoutVars.length || tokens.shadows.length) ? `
+        <div class="spec-section">
+          <div class="spec-section-title">圆角、尺寸与阴影参数 · Geometry & Elevation</div>
+          <div class="token-row">
+            ${tokens.radii.map(r => `
+              <div class="token-card">
+                <div class="radius-demo" style="border-radius:${escapeHtml(r.value)}; border-color:${escapeHtml(accentColor)};"></div>
+                <div class="token-info">
+                  <div class="token-key">${escapeHtml(r.key)}</div>
+                  <div class="token-val">${escapeHtml(r.value)}</div>
+                </div>
+              </div>
+            `).join('')}
+            ${tokens.layoutVars.map(v => `
+              <div class="token-card">
+                <div class="token-info">
+                  <div class="token-key">${escapeHtml(v.key)}</div>
+                  <div class="token-val">${escapeHtml(v.value)}</div>
+                </div>
+              </div>
+            `).join('')}
+            ${tokens.shadows.map(sh => `
+              <div class="token-card">
+                <div class="radius-demo" style="background:#fff; border-color:rgba(0,0,0,0.08); box-shadow:${escapeHtml(sh.value)};"></div>
+                <div class="token-info">
+                  <div class="token-key">${escapeHtml(sh.key)}</div>
+                  <div class="token-val" title="${escapeHtml(sh.value)}">${escapeHtml(sh.value)}</div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>` : '';
+
+      // 5. Icon & Component Guidelines
+      const iconsSvg = [
+        '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>',
+        '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>',
+        '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>',
+        '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="20 6 9 17 4 12"/></svg>',
+        '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
+        '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/></svg>'
+      ];
+      const iconAndCompHtml = `
+        <div class="spec-section">
+          <div class="spec-section-title">图标与组件规范 · Icons & Components <span class="sub-note">线性 1.8px 图标示例 + 规范要点</span></div>
+          <div class="icon-showcase">
+            ${iconsSvg.map(svg => `<div class="icon-sample" style="color:${escapeHtml(accentColor)}">${svg}</div>`).join('')}
+          </div>
+          ${(tokens.iconNotes.length || tokens.componentNotes.length) ? `
+            <ul class="spec-bullets">
+              ${[...tokens.iconNotes, ...tokens.componentNotes].slice(0, 8).map(n => `<li>${escapeHtml(n)}</li>`).join('')}
+            </ul>
+          ` : '<p class="desc">切换到上方「完整规范文档」标签可查看详细组件与布局细则。</p>'}
+        </div>`;
+
+      body.innerHTML = overviewHtml + colorsHtml + fontsHtml + geomHtml + iconAndCompHtml;
+    }
+
+    function closeSpec() {
+      document.getElementById('spec-modal').classList.remove('open');
+      if (!document.getElementById('lightbox').classList.contains('open')) {
+        document.body.classList.remove('modal-open');
+      }
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        if (document.getElementById('spec-modal').classList.contains('open')) closeSpec();
+        else if (document.getElementById('lightbox').classList.contains('open')) closeLightbox();
+      } else if (document.getElementById('lightbox').classList.contains('open')) {
+        if (e.key === 'ArrowLeft') stepLightbox(-1);
+        if (e.key === 'ArrowRight') stepLightbox(1);
+      }
+    });
+
+    /* ===== Gallery Rendering ===== */
     function renderFilters() {
       const container = document.getElementById('filters');
       if (activeTab === 'resources') {
@@ -181,13 +701,17 @@
     }
 
     function renderThemes(list) {
+      filteredThemes = list;
       const grid = document.getElementById('grid');
       const count = document.getElementById('count');
       if (count) count.textContent = `共 ${list.length} 套视觉主题`;
 
       grid.innerHTML = list.map(item => `
         <div class="card">
-          <img class="thumb" loading="lazy" src="${THEMES_BASE}/${item.slug}.jpg" alt="${escapeHtml(item.name)}" onclick="window.open('${THEMES_BASE}/${item.slug}.jpg', '_blank')" />
+          <div class="thumb-wrap" onclick="openLightboxBySlug('${item.slug}')">
+            <img class="thumb" loading="lazy" src="${THEMES_BASE}/${item.slug}.jpg" alt="${escapeHtml(item.name)}" />
+            <span class="zoom-hint">点击放大预览</span>
+          </div>
           <div class="info">
             <div class="title-row">
               <div class="title">${escapeHtml(item.name)}</div>
@@ -200,7 +724,7 @@
             <div class="desc">${escapeHtml(item.desc)}</div>
             <div class="actions">
               <button class="act primary" onclick="copyThemePrompt('${item.slug}', '${escapeHtml(item.name)}')">一键复制给 AI</button>
-              <a class="btn" href="${THEMES_BASE}/${item.slug}.md" target="_blank">查看规范</a>
+              <button class="act" onclick="openSpec('theme', '${item.slug}')">查看规范</button>
             </div>
           </div>
         </div>
@@ -221,7 +745,7 @@
 
         return `
           <div class="card">
-            <div class="brand-preview" style="background:${bg}; color:${fg};">
+            <div class="brand-preview" style="background:${bg}; color:${fg};" onclick="openSpec('brand', '${item.slug}')" title="点击查看完整设计系统参数">
               <div class="brand-preview-top">
                 <div class="brand-monogram">${escapeHtml(item.name)}</div>
                 <span class="mode-pill" style="background:${pillBg}; color:${fg};">${isDark ? 'Dark' : 'Light'}</span>
@@ -242,7 +766,7 @@
               <div class="desc">${escapeHtml(item.summary || '完整品牌 DESIGN.md 设计系统规范（色彩、排版、组件与布局）')}</div>
               <div class="actions">
                 <button class="act primary" onclick="copyBrandPrompt('${item.slug}', '${escapeHtml(item.name)}')">一键复制给 AI</button>
-                <a class="btn" href="${BRANDS_BASE}/${item.slug}.md" target="_blank">查看 DESIGN.md</a>
+                <button class="act" onclick="openSpec('brand', '${item.slug}')">查看规范</button>
               </div>
             </div>
           </div>
@@ -333,7 +857,7 @@
       applyFilter();
     }).catch(() => {
       document.getElementById('grid').innerHTML =
-        '<p style="color:#9ca3af">加载索引失败，请通过本地服务器或 GitHub Pages 打开此页面。</p>';
+        '<p style="color:#5A6382">加载索引失败，请通过本地服务器或 GitHub Pages 打开此页面。</p>';
     });
   </script>
 </body>
